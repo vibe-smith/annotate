@@ -20,6 +20,6 @@ There is one video editor. It is the v0.10 one (draw on the video) with the v0.8
 - The Windows zip is about 115 MB, over git's 100 MB limit, so it goes on a GitHub Release, not in the repository.
 - The Mac build has not been made or tried on a real Mac. See `app/BUILD-MAC.md`.
 
-## Website plan
+## Website
 
-Serve `site/` with GitHub Pages at https://vibe-smith.github.io/annotate/. On a free GitHub account that needs a public repository.
+GitHub Pages serves this repository at https://vibe-smith.github.io/annotate/, and the `index.html` in the top folder sends visitors on to `site/`.
