@@ -13,8 +13,9 @@ window.ANNOTATE_SITE = {
 
   // The version you're offering, and the exact file names on your GitHub Release
   version: "0.11.1",
-  windowsInstaller: "Annotate-Setup.exe",
-  windowsInstallerSize: "about 85 MB",
+  // No installer is built yet, so the Download button gets the zip. With an installer, put its file name here.
+  windowsInstaller: "Annotate-Windows.zip",
+  windowsInstallerSize: "about 115 MB",
   windowsZip: "Annotate-Windows.zip",
-  windowsZipSize: "about 110 MB"
+  windowsZipSize: "about 115 MB"
 };

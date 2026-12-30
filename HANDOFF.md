@@ -16,7 +16,7 @@ There is one video editor. It is the v0.10 one (draw on the video) with the v0.8
 ## Not finished
 
 - Update check: `main.js` and `preload.js` can read https://vibe-smith.github.io/annotate/version.json (`window.annotateUpdate.check()`). The check on startup, the "new version" message and an Updates section in Settings aren't written, and the site has no `version.json` yet.
-- The website's Download button points at `Annotate-Setup.exe` (the installer). Until an installer is built, it has to point at `Annotate-Windows.zip`.
+- No installer is built, so the website's Download button gets `Annotate-Windows.zip` from the newest GitHub Release. Each release needs that exact file name.
 - The Windows zip is about 115 MB, over git's 100 MB limit, so it goes on a GitHub Release, not in the repository.
 - The Mac build has not been made or tried on a real Mac. See `app/BUILD-MAC.md`.
 
