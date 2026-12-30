@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  Annotate by Billy Kilbey: a screenshot capture and markup tool.
+  Copyright (C) 2026 Billy Kilbey
+
+  This program is free software: you can redistribute it and/or modify it under the terms of
+  the GNU General Public License as published by the Free Software Foundation, either version 3
+  of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+  without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  See the GNU General Public License for more details: <https://www.gnu.org/licenses/>.
+
+  The small windows around a screen recording, one file for all three:
+  ?mode=pick   drag to choose the area to record (one window per display)
+  ?mode=frame  the dashed frame around the area while it records (clicks go through)
+  ?mode=bar    the floating bar with the timer, pause, stop and discard
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Annotate recording</title>
+<style>
+html, body{margin:0; height:100%; background:transparent; overflow:hidden; font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select:none; -webkit-user-select:none}
+/* pick */
+.pick{position:fixed; inset:0; cursor:crosshair}
+.pick canvas{position:absolute; inset:0; width:100%; height:100%}
+.pick .tip{position:absolute; left:50%; top:28px; transform:translateX(-50%); background:rgba(20,26,34,.92); color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; line-height:1.4; text-align:center; pointer-events:none; box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.pick .tip b{font-weight:600}
+/* frame */
+.frame{position:fixed; inset:0; border:3px dashed #E5322D; border-radius:2px; box-sizing:border-box; box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+/* bar */
+.bar{position:fixed; inset:4px; display:flex; align-items:center; gap:8px; padding:0 8px 0 14px; border-radius:22px; background:rgba(22,27,34,.94); color:#fff; box-shadow:0 4px 16px rgba(0,0,0,.35); -webkit-app-region:drag; font-size:14px}
+.bar .dot{width:10px; height:10px; border-radius:50%; background:#E5322D; flex:none}
+.bar.paused .dot{background:#F4B731}
+.bar.recording .dot{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.bar .time{font-variant-numeric:tabular-nums; font-weight:600; min-width:52px}
+.bar .msg{flex:1; color:#C9D1DB; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar button{-webkit-app-region:no-drag; height:32px; min-width:32px; border:0; border-radius:16px; background:rgba(255,255,255,.12); color:#fff; cursor:pointer; display:grid; place-items:center; padding:0 10px; font:inherit; font-size:13px}
+.bar button:hover{background:rgba(255,255,255,.22)}
+.bar button[aria-pressed="false"]{color:#FF8F88; background:rgba(255,69,58,.22)}
+.bar button[hidden]{display:none}
+.bar button.stop{background:#E5322D; font-weight:600}
+.bar button.stop:hover{background:#F0453F}
+.bar svg{width:14px; height:14px}
+</style>
+</head>
+<body>
+<script>
+(() => {
+'use strict';
+const q = new URLSearchParams(location.search), mode = q.get('mode');
+
+if (mode === 'pick'){
+  const scale = +q.get('scale') || 1, whole = q.get('whole') === '1';   // whole: just choose a screen
+  document.body.innerHTML = '<div class="pick"><canvas></canvas><div class="tip">' + (whole ? '<b>Click the screen to record.</b><br>Press Esc to cancel.' : '<b>Drag to choose the area to record.</b><br>Click for the whole screen. Press Esc to cancel.') + '</div></div>';
+  const cv = document.querySelector('canvas'), x = cv.getContext('2d'), tip = document.querySelector('.tip');
+  let start = null, cur = null;
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; draw(); };
+  const rect = () => start && cur ? {x:Math.min(start.x, cur.x), y:Math.min(start.y, cur.y), width:Math.abs(cur.x - start.x), height:Math.abs(cur.y - start.y)} : null;
+  function draw(){
+    const r = rect(), k = devicePixelRatio;
+    x.setTransform(k, 0, 0, k, 0, 0);
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    x.fillStyle = 'rgba(8,12,18,.38)';
+    x.beginPath(); x.rect(0, 0, innerWidth, innerHeight);
+    if (r && r.width && r.height) x.rect(r.x, r.y, r.width, r.height);
+    x.fill('evenodd');
+    if (!r || !r.width || !r.height) return;
+    x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.setLineDash([6, 4]); x.strokeRect(r.x + .5, r.y + .5, r.width, r.height); x.setLineDash([]);
+    const label = `${Math.round(r.width * scale)} × ${Math.round(r.height * scale)}`;
+    x.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+    const tw = x.measureText(label).width, ly = r.y > 26 ? r.y - 24 : r.y + 6;
+    x.fillStyle = 'rgba(8,12,18,.85)'; x.beginPath(); x.roundRect(r.x, ly, tw + 14, 20, 4); x.fill();
+    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(label, r.x + 7, ly + 10);
+  }
+  addEventListener('resize', size); size();
+  addEventListener('pointerdown', e => { if (e.button) return; if (whole){ ov.pick(null); return; } start = cur = {x:e.clientX, y:e.clientY}; tip.hidden = true; draw(); });
+  addEventListener('pointermove', e => { if (!start) return; cur = {x:e.clientX, y:e.clientY}; draw(); });
+  addEventListener('pointerup', () => {
+    if (!start) return;
+    const r = rect(); start = cur = null;
+    if (r && r.width >= 16 && r.height >= 16) ov.pick({x:Math.round(r.x), y:Math.round(r.y), width:Math.round(r.width), height:Math.round(r.height)});
+    else ov.pick(null);   // a click: the whole screen
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') ov.cancel(); });
+  addEventListener('contextmenu', e => { e.preventDefault(); ov.cancel(); });
+}
+
+else if (mode === 'frame'){
+  document.body.innerHTML = '<div class="frame"></div>';
+}
+
+else if (mode === 'bar'){
+  const I = {
+    pause:'<svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>',
+    play:'<svg viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.2v9.6L11.6 7z"/></svg>',
+    mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg>',
+    cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>',
+    trash:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h8M5.5 4V2.5h3V4M4 4l.6 8h4.8L10 4"/></svg>',
+  };
+  document.body.innerHTML = '<div class="bar"><span class="dot"></span><span class="time">0:00</span><span class="msg"></span>' +
+    '<button data-c="pause" title="Pause" aria-label="Pause">' + I.pause + '</button>' +
+    '<button data-c="mic" aria-label="Microphone" hidden>' + I.mic + '</button><button data-c="cam" aria-label="Webcam" hidden>' + I.cam + '</button>' +
+    '<button data-c="cancel" title="Discard this recording" aria-label="Discard">' + I.trash + '</button>' +
+    '<button class="stop" data-c="stop" title="Stop and open in Annotate">Stop</button></div>';
+  const bar = document.querySelector('.bar'), time = bar.querySelector('.time'), msg = bar.querySelector('.msg'), pause = bar.querySelector('[data-c="pause"]');
+  const fmt = t => { t = Math.max(0, Math.floor(t)); const m = Math.floor(t / 60), s = t % 60; return m >= 60 ? `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2, '0')}`; };
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    let c = b.dataset.c;
+    if (c === 'pause' && bar.classList.contains('paused')) c = 'resume';
+    ov.cmd(c);
+  });
+  ov.onState(s => {
+    bar.className = 'bar ' + (s.state || '');
+    for (const [k, name] of [['mic', 'Microphone'], ['cam', 'Webcam']]){   // only shown when the recording has one
+      const b = bar.querySelector(`[data-c="${k}"]`); b.hidden = s[k] == null || s.state === 'saving';
+      b.setAttribute('aria-pressed', String(!!s[k])); b.title = `${name} ${s[k] ? 'on. Click to turn it off' : 'off. Click to turn it on'}`;
+    }
+    if (s.state === 'countdown'){ time.textContent = String(s.n); msg.textContent = 'Recording starts…'; pause.hidden = true; bar.querySelector('.stop').textContent = 'Start'; return; }
+    bar.querySelector('.stop').textContent = 'Stop';
+    pause.hidden = s.state === 'saving';
+    time.textContent = fmt(s.t || 0);
+    msg.textContent = s.state === 'paused' ? 'Paused' : s.state === 'saving' ? 'Saving…' : (s.msg || '');
+    pause.innerHTML = s.state === 'paused' ? I.play : I.pause;
+    pause.title = s.state === 'paused' ? 'Resume' : 'Pause';
+  });
+}
+})();
+</script>
+</body>
+</html>

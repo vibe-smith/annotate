@@ -1,8 +1,8 @@
 # Annotate by Billy Kilbey
 
-Version 0.8.21
+Version 0.11.1
 
-Screenshot capture and markup tool for Windows.
+Screenshot and screen recording markup tool for Windows, with a Mac build (see BUILD-MAC.md).
 
 ## Build a Windows installer
 
@@ -12,7 +12,7 @@ Screenshot capture and markup tool for Windows.
        npm install
        npm run dist
 
-3. The installer appears in the `dist` folder as `Annotate Setup 0.8.21.exe`.
+3. The installer appears in the `dist` folder as `Annotate Setup 0.11.1.exe`.
 
 To try it without building: `npm install` then `npm start`.
 
@@ -20,6 +20,7 @@ To try it without building: `npm install` then `npm start`.
 
 - `index.html`: the whole editor (also works on its own in any web browser)
 - `main.js`: the desktop shell (window, tray, global shortcut, files, screenshot tool)
+- `overlay.html`, `overlay-preload.js`: the area picker, recording frame and recording bar
 - `preload.js`: connects the editor to the desktop shell
 - `icon.png`: app icon
 - `installer/`: the Windows installer script (NSIS) and how to build it

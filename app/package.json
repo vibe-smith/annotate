@@ -1,13 +1,15 @@
 {
   "name": "annotate",
   "productName": "Annotate",
-  "version": "0.8.21",
-  "description": "Annotate by Billy Kilbey: a screenshot capture and markup tool",
+  "version": "0.11.1",
+  "description": "Annotate by Billy Kilbey: a screenshot and screen recording markup tool",
   "author": "Billy Kilbey",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac"
   },
   "devDependencies": {
     "electron": "33.2.1",
@@ -21,9 +23,13 @@
       "main.js",
       "preload.js",
       "index.html",
+      "overlay.html",
+      "overlay-preload.js",
       "icon.png",
       "package.json",
-      "LICENSE"
+      "LICENSE",
+      "trayTemplate.png",
+      "trayTemplate@2x.png"
     ],
     "win": {
       "target": "nsis",
@@ -33,6 +39,53 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "Annotate"
+    },
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "afterPack": "build/adhoc-sign.js",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.graphics-design",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "11.0",
+      "extendInfo": {
+        "LSApplicationCategoryType": "public.app-category.graphics-design",
+        "NSHumanReadableCopyright": "Copyright © 2026 Billy Kilbey. GPL-3.0-or-later.",
+        "NSMicrophoneUsageDescription": "Annotate records your voice with a screen recording when you turn on Microphone.",
+        "NSCameraUsageDescription": "Annotate shows your webcam in a corner of a screen recording when you turn on Webcam."
+      }
+    },
+    "dmg": {
+      "title": "Annotate ${version}",
+      "artifactName": "Annotate-${version}-mac.dmg",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
     }
   },
   "license": "GPL-3.0-or-later"

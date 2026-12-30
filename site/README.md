@@ -16,7 +16,7 @@ The website for Annotate by Billy Kilbey, ready for GitHub Pages.
 2. **Create the repository.** On GitHub, click **New repository**, name it `annotate`, make it **Public**, and create it.
 3. **Upload the website.** On the repository page, click **Add file › Upload files**, drag in everything from this folder (including the `app` and `assets` folders), and click **Commit changes**.
 4. **Turn on GitHub Pages.** In the repository, go to **Settings › Pages**. Under **Build and deployment**, set **Source** to *Deploy from a branch*, choose the **main** branch and the **/ (root)** folder, and click **Save**. After a minute or two the page shows your site's address, like `https://yourname.github.io/annotate/`.
-5. **Add the Windows app as a Release.** In the repository, click **Releases › Create a new release**. Set the tag to `v0.8.21` and the title to `Annotate v0.8.21`. Attach two files, renamed to match `config.js`:
+5. **Add the Windows app as a Release.** In the repository, click **Releases › Create a new release**. Set the tag to `v0.11.1` and the title to `Annotate v0.11.1`. Attach two files, renamed to match `config.js`:
    - the installer, renamed to **`Annotate-Setup.exe`**
    - the portable zip, renamed to **`Annotate-Windows.zip`**
 

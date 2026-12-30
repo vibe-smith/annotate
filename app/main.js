@@ -12,7 +12,7 @@
 // Annotate by Billy Kilbey: desktop shell.
 // Gives the editor (index.html) the same desktop features it uses inside Claude:
 // files, the screenshot tool, a global shortcut, a tray icon and window control.
-const { app, BrowserWindow, ipcMain, globalShortcut, Tray, Menu, nativeImage, shell, dialog, desktopCapturer, session } = require('electron');
+const { app, BrowserWindow, ipcMain, globalShortcut, Tray, Menu, nativeImage, shell, dialog, systemPreferences, desktopCapturer, screen, session } = require('electron');
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
@@ -25,8 +25,13 @@ let win = null, tray = null, quitting = false, trayHintShown = false;
 // only one Annotate at a time: a second copy hands over to the first and closes
 if (!app.requestSingleInstanceLock()) { quitting = true; app.quit(); }
 let pageTrayItems = [];
-const startHidden = process.argv.includes('--hidden');
+const isMac = process.platform === 'darwin';
+// opened at login: Windows passes --hidden; macOS says so through the login item settings
+const startHidden = process.argv.includes('--hidden') ||
+  (isMac && (() => { try { return app.getLoginItemSettings().wasOpenedAtLogin; } catch (e) { return false; } })());
 const iconPath = path.join(__dirname, 'icon.png');
+// macOS menu bar icons are black "template" images that the system recolors for light and dark menu bars
+const trayIconPath = isMac ? path.join(__dirname, 'trayTemplate.png') : iconPath;
 const expand = p => (typeof p === 'string' && p.startsWith('~')) ? path.join(os.homedir(), p.slice(1)) : p;
 
 function showWindow() {
@@ -40,9 +45,19 @@ function createWindow() {
     width: 1280, height: 820, minWidth: 420, minHeight: 230,
     title: `Annotate by Billy Kilbey v${app.getVersion()}`, icon: iconPath, show: !startHidden,
     autoHideMenuBar: true, backgroundColor: '#FAFBFC',
+    // backgroundThrottling off: a screen recording keeps running while the window is hidden
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false },
   });
-  Menu.setApplicationMenu(null);
+  // Windows: no menu bar. macOS always has one, and its Edit menu is what makes ⌘C, ⌘V and ⌘A
+  // work in text boxes; the editor handles its own shortcuts first and these only catch the rest.
+  Menu.setApplicationMenu(isMac ? Menu.buildFromTemplate([
+    { role: 'appMenu' },
+    { label: 'Edit', submenu: [
+      { role: 'undo' }, { role: 'redo' }, { type: 'separator' },
+      { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' },
+    ] },
+    { role: 'windowMenu' },
+  ]) : null);
   win.on('page-title-updated', e => e.preventDefault());   // keep the version in the title bar
   win.loadFile(path.join(__dirname, 'index.html'));
   // links open in the normal browser
@@ -64,18 +79,21 @@ function buildTrayMenu() {
   if (items.length) items.push({ type: 'separator' });
   items.push(
     { label: 'Open Annotate', click: showWindow },
-    { label: 'Start with Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
-      click: m => app.setLoginItemSettings({ openAtLogin: m.checked, args: ['--hidden'] }) },
+    { label: isMac ? 'Open at Login' : 'Start with Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
+      click: m => app.setLoginItemSettings(isMac ? { openAtLogin: m.checked, openAsHidden: true } : { openAtLogin: m.checked, args: ['--hidden'] }) },
     { type: 'separator' },
     { label: 'Quit Annotate', click: () => { quitting = true; app.quit(); } },
   );
   return Menu.buildFromTemplate(items);
 }
 function createTray() {
-  tray = new Tray(nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 }));
+  let img = nativeImage.createFromPath(trayIconPath);   // on macOS this also picks up trayTemplate@2x.png
+  if (isMac) img.setTemplateImage(true); else img = img.resize({ width: 16, height: 16 });
+  tray = new Tray(img);
   tray.setToolTip(`Annotate by Billy Kilbey v${app.getVersion()}`);
   tray.setContextMenu(buildTrayMenu());
-  tray.on('click', showWindow);
+  // on macOS a click opens the menu, as menu bar icons do; on Windows it opens the window
+  if (!isMac) tray.on('click', showWindow);
 }
 
 // "Annotate.exe --quit" closes a running Annotate cleanly (the installer uses this before updating)
@@ -85,21 +103,10 @@ app.on('second-instance', (_e, argv) => {
   showWindow();
 });
 app.on('before-quit', () => { quitting = true; });
+// macOS: clicking the Dock icon brings the hidden window back
+app.on('activate', () => showWindow());
 app.on('will-quit', () => globalShortcut.unregisterAll());
-app.whenReady().then(() => {
-  if (quitting) return;
-  // video recording: hand the page the screen or window picked in Annotate's own picker
-  session.defaultSession.setDisplayMediaRequestHandler(async (_req, callback) => {
-    try {
-      const sources = await desktopCapturer.getSources({ types: ['screen', 'window'] });
-      const src = sources.find(s => s.id === chosenSource) || sources.find(s => s.id.startsWith('screen:')) || sources[0];
-      chosenSource = null;
-      if (!src) return callback({});
-      callback(wantLoopback && process.platform === 'win32' ? { video: src, audio: 'loopback' } : { video: src });
-    } catch (e) { callback({}); }
-  });
-  createWindow(); createTray();
-});
+app.whenReady().then(() => { if (quitting) return; setupScreenRecording(); createWindow(); createTray(); });
 
 // ---------- bridge for preload.js ----------
 const handle = (name, fn) => ipcMain.handle(name, async (_e, ...args) => fn(...args));
@@ -116,22 +123,24 @@ handle('win:place', p => {
   if (p.anchor === 'center') win.center();
   const [cw, ch] = win.getSize(); return { width: cw, height: ch };
 });
-// screens and windows to record, with small previews
-let chosenSource = null, wantLoopback = false;
-handle('video:sources', async () => {
-  const sources = await desktopCapturer.getSources({ types: ['screen', 'window'], thumbnailSize: { width: 320, height: 180 } });
-  return sources.filter(s => !(s.name || '').startsWith('Annotate by Billy Kilbey')).map(s => ({ id: s.id, name: s.name, screen: s.id.startsWith('screen:'), thumb: s.thumbnail.toDataURL() }));
+// macOS keeps the app's own Dock icon; Windows and Linux take the editor's drawn logo for the window
+handle('win:setIcon', dataUrl => { if (!isMac) { try { win.setIcon(nativeImage.createFromDataURL(dataUrl)); } catch (e) {} } return { written: false }; });
+
+// macOS Screen Recording permission. Without it, screencapture only gets the desktop picture.
+// 'granted', 'denied', 'restricted', 'not-determined' or 'unknown'; always 'granted' elsewhere.
+handle('screen:access', () => {
+  if (!isMac) return 'granted';
+  try { return systemPreferences.getMediaAccessStatus('screen'); } catch (e) { return 'unknown'; }
 });
-handle('video:choose', (id, audio) => { chosenSource = id || null; wantLoopback = !!audio; });
-// while recording: a small bar that stays on top and is left out of the recording
-handle('win:recording', on => {
-  if (!win) return;
-  win.setContentProtection(!!on);
-  win.setAlwaysOnTop(!!on, 'screen-saver');
-  win.setMinimumSize(on ? 300 : 420, on ? 56 : 230);
-  if (on) win.show();
+// asking for a screen source is what makes macOS show its prompt and list Annotate in
+// System Settings › Privacy & Security › Screen Recording
+handle('screen:request', async () => {
+  if (!isMac) return 'granted';
+  try { await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 1, height: 1 } }); } catch (e) {}
+  try { return systemPreferences.getMediaAccessStatus('screen'); } catch (e) { return 'unknown'; }
 });
-handle('win:setIcon', dataUrl => { try { win.setIcon(nativeImage.createFromDataURL(dataUrl)); } catch (e) {} return { written: false }; });
+handle('screen:openSettings', () => isMac && shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'));
+handle('app:relaunch', () => { quitting = true; app.relaunch(); app.exit(0); });
 
 handle('shortcut:register', acc => {
   try {
@@ -169,7 +178,6 @@ handle('tray:set', opts => {
   return true;
 });
 
-// Save As: the standard Windows box; returns the chosen path (the page then writes the file)
 // Updates: read the latest version from the website (vibe-smith.github.io/annotate/version.json)
 const UPDATE_URL = process.env.ANNOTATE_UPDATE_URL || 'https://vibe-smith.github.io/annotate/version.json';
 handle('update:check', async () => {
@@ -183,17 +191,142 @@ handle('dialog:folder', async (start) => {
   const r = await dialog.showOpenDialog(win, { title: 'Choose a folder for your screenshots', defaultPath: start && fs.existsSync(start) ? start : app.getPath('pictures'), properties: ['openDirectory', 'createDirectory', 'promptToCreate'] });
   return r.canceled || !r.filePaths || !r.filePaths[0] ? null : r.filePaths[0];
 });
+// Save As: the system's own box; returns the chosen path (the page then writes the file)
 handle('save:pick', async (name, filters, dir, folder) => {
-  const start = dir && fs.existsSync(dir) ? dir : app.getPath(folder === 'videos' ? 'videos' : 'pictures');
+  const start = dir && fs.existsSync(dir) ? dir : app.getPath(folder === 'videos' || folder === 'movies' ? 'videos' : 'pictures');
   const r = await dialog.showSaveDialog(win, { title: 'Save as', defaultPath: path.join(start, name), filters: filters && filters.length ? filters : undefined });
   return r.canceled || !r.filePath ? null : r.filePath;
 });
+const SAVE_TYPES = { png: ['PNG image', 'pictures'], jpg: ['JPEG image', 'pictures'], webp: ['WebP image', 'pictures'], bmp: ['Bitmap image', 'pictures'], pdf: ['PDF document', 'documents'], gif: ['GIF animation', 'pictures'], mp4: ['MP4 video', 'videos'], webm: ['WebM video', 'videos'] };
 handle('save:file', async (filename, data) => {
-  const ext = (path.extname(filename).slice(1) || 'png').toLowerCase();
-  const kinds = { png: 'PNG image', gif: 'GIF animation', mp4: 'MP4 video', webm: 'WebM video' };
-  const folder = ext === 'png' ? 'pictures' : 'videos';
-  const r = await dialog.showSaveDialog(win, { defaultPath: path.join(app.getPath(folder), filename), filters: [{ name: kinds[ext] || ext.toUpperCase(), extensions: [ext] }] });
+  const ext = (String(filename).match(/\.([a-z0-9]+)$/i) || [, 'png'])[1].toLowerCase();
+  const [label, folder] = SAVE_TYPES[ext] || SAVE_TYPES.png;
+  let dir; try { dir = app.getPath(folder); } catch (e) { dir = app.getPath('pictures'); }
+  const r = await dialog.showSaveDialog(win, { defaultPath: path.join(dir, filename), filters: [{ name: label, extensions: [ext] }] });
   if (r.canceled || !r.filePath) { const e = new Error('declined'); e.code = 'declined'; throw e; }
   await fsp.writeFile(r.filePath, Buffer.from(data));
   return { status: 'saved' };
 });
+
+// ---------- screen recording ----------
+// The editor records with the browser's own MediaRecorder. Main picks what gets recorded
+// (getDisplayMedia asks here) and shows the small windows around a recording: the area
+// picker, the dashed frame around the area and the floating control bar. Those windows are
+// left out of the recording itself (content protection).
+let pendingSource = null, pendingAudio = false;
+let picker = null, frameWin = null, barWin = null, barState = null;
+const overlayPrefs = { preload: path.join(__dirname, 'overlay-preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false };
+
+function setupScreenRecording() {
+  session.defaultSession.setDisplayMediaRequestHandler((_req, cb) => {
+    const src = pendingSource; pendingSource = null;
+    if (!src) { cb({}); return; }
+    // system sound ("loopback") is only offered on Windows
+    cb(pendingAudio && process.platform === 'win32' ? { video: src, audio: 'loopback' } : { video: src });
+  });
+}
+const ownSourceIds = () => new Set(BrowserWindow.getAllWindows().map(w => { try { return w.getMediaSourceId(); } catch (e) { return ''; } }));
+handle('rec:sources', async thumbs => {
+  const size = thumbs ? { width: 320, height: 200 } : { width: 0, height: 0 };
+  const own = ownSourceIds();
+  const list = await desktopCapturer.getSources({ types: ['screen', 'window'], thumbnailSize: size });
+  return list.filter(s => !own.has(s.id) && s.name !== '').map(s => ({
+    id: s.id, name: s.name, displayId: String(s.display_id || ''), kind: s.id.startsWith('screen') ? 'screen' : 'window',
+    thumb: thumbs && s.thumbnail && !s.thumbnail.isEmpty() ? s.thumbnail.toDataURL() : '',
+  }));
+});
+handle('rec:displays', () => {
+  const primary = screen.getPrimaryDisplay().id;
+  return screen.getAllDisplays().map(d => ({ id: String(d.id), bounds: d.bounds, scaleFactor: d.scaleFactor, primary: d.id === primary }));
+});
+// say which source the next getDisplayMedia call records
+handle('rec:prepare', async (id, audio) => {
+  const list = await desktopCapturer.getSources({ types: ['screen', 'window'], thumbnailSize: { width: 0, height: 0 } });
+  pendingSource = list.find(s => s.id === id) || null; pendingAudio = !!audio;
+  return !!pendingSource;
+});
+const mediaAccess = async kind => {
+  if (!isMac) return true;
+  try { return systemPreferences.getMediaAccessStatus(kind) === 'granted' || await systemPreferences.askForMediaAccess(kind); } catch (e) { return false; }
+};
+handle('rec:mic', () => mediaAccess('microphone'));
+handle('rec:cam', () => mediaAccess('camera'));
+
+function overlayWindow(bounds, opts) {
+  const w = new BrowserWindow({
+    x: Math.round(bounds.x), y: Math.round(bounds.y), width: Math.round(bounds.width), height: Math.round(bounds.height),
+    frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false, resizable: false, movable: false,
+    minimizable: false, maximizable: false, fullscreenable: false, skipTaskbar: true, alwaysOnTop: true,
+    enableLargerThanScreen: true, show: false, focusable: opts.focusable !== false, webPreferences: overlayPrefs,
+  });
+  w.setAlwaysOnTop(true, 'screen-saver');
+  if (isMac) w.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  if (opts.protect) w.setContentProtection(true);
+  if (opts.clickThrough) w.setIgnoreMouseEvents(true);
+  w.loadFile(path.join(__dirname, 'overlay.html'), { query: opts.query });
+  return w;
+}
+
+// Area picker: a see-through window over every display; drag on any of them.
+function closePicker(result) {
+  if (!picker) return;
+  const p = picker; picker = null;
+  p.wins.forEach(w => { if (!w.isDestroyed()) w.destroy(); });
+  p.resolve(result);
+}
+handle('rec:pickArea', opts => new Promise(resolve => {
+  closePicker(null);
+  const displays = screen.getAllDisplays();
+  const cursor = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+  picker = { resolve, wins: [], displays };
+  for (const d of displays) {
+    const w = overlayWindow(d.bounds, { query: { mode: 'pick', scale: String(d.scaleFactor), whole: opts && opts.whole ? '1' : '' } });
+    w.once('ready-to-show', () => {
+      w.setBounds(d.bounds); w.show();
+      if (d.id === cursor.id) w.focus();
+    });
+    picker.wins.push(w);
+  }
+}));
+ipcMain.on('ov:pick', (e, rect) => {
+  if (!picker) return;
+  const i = picker.wins.findIndex(w => !w.isDestroyed() && w.webContents === e.sender);
+  if (i < 0) return;
+  const d = picker.displays[i];
+  closePicker({ displayId: String(d.id), bounds: d.bounds, scaleFactor: d.scaleFactor, rect });
+});
+ipcMain.on('ov:cancel', () => closePicker(null));
+
+// the dashed frame around the area being recorded; clicks go through it
+handle('rec:frame', r => {
+  if (frameWin && !frameWin.isDestroyed()) frameWin.destroy();
+  frameWin = null;
+  if (!r) return;
+  const pad = 4;
+  frameWin = overlayWindow({ x: r.x - pad, y: r.y - pad, width: r.width + pad * 2, height: r.height + pad * 2 },
+    { query: { mode: 'frame' }, protect: true, clickThrough: true, focusable: false });
+  frameWin.once('ready-to-show', () => frameWin && frameWin.showInactive());
+});
+
+// the floating bar with the timer, pause and stop
+handle('rec:bar', s => {
+  if (!s) { if (barWin && !barWin.isDestroyed()) barWin.destroy(); barWin = null; barState = null; return; }
+  barState = s;
+  if (!barWin || barWin.isDestroyed()) {
+    const W = 300 + (s.mic != null ? 40 : 0) + (s.cam != null ? 40 : 0), H = 52;
+    const d = (s.displayId && screen.getAllDisplays().find(x => String(x.id) === String(s.displayId))) || screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+    const wa = d.workArea;
+    let x = wa.x + (wa.width - W) / 2, y = wa.y + 14;
+    const a = s.area;   // under the area if there's room, else above it, else at the top of the screen
+    if (a) {
+      if (a.y + a.height + 12 + H <= wa.y + wa.height) y = a.y + a.height + 12;
+      else if (a.y - 12 - H >= wa.y) y = a.y - 12 - H;
+      x = Math.min(Math.max(a.x + (a.width - W) / 2, wa.x + 8), wa.x + wa.width - W - 8);
+    }
+    barWin = overlayWindow({ x, y, width: W, height: H }, { query: { mode: 'bar', mac: isMac ? '1' : '' }, protect: true });
+    barWin.setMovable(true);
+    barWin.webContents.on('did-finish-load', () => barWin && !barWin.isDestroyed() && barWin.webContents.send('ov:state', barState));
+    barWin.once('ready-to-show', () => barWin && barWin.showInactive());
+  } else barWin.webContents.send('ov:state', s);
+});
+ipcMain.on('ov:cmd', (_e, cmd) => { if (win) win.webContents.send('rec-cmd', cmd); });

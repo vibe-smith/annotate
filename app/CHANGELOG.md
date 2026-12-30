@@ -2,6 +2,44 @@
 
 All notable changes to Annotate by Billy Kilbey.
 
+## 0.11.1 (2026-12-30)
+
+- Brings together two versions of Annotate that had grown apart: v0.8.21 and v0.11.0. Everything from both is here.
+- One video editor with both sets of tools: draw on a video and choose when each annotation shows, and drag across the timeline to cut a part out of the middle.
+- Recordings can have your webcam in a corner, and the recording bar has microphone and webcam on/off buttons. Alt+Shift+R stops a recording.
+- Save frame turns the current video frame into a screenshot, with its annotations still editable. The Export window has Save as, to choose the file name and folder.
+- Videos and cuts saved in Recent by v0.8.18 to v0.8.21 open here as before.
+
+## 0.11.0 (2026-12-30)
+
+- Select part of an image with the new Select an area tool (M): drag a rectangle, or switch to Freehand and draw around anything.
+- Move, copy, cut, duplicate or delete just the selected part while the rest of the image stays as it is. Drag a moved part’s corners to resize it.
+- The gap left behind is filled to match its surroundings, or with white, black or nothing.
+- Paste a copied part back into any screenshot, or into another app. Crop to this trims the whole image to your selection, including freehand shapes.
+
+## 0.10.1 (2026-12-03)
+
+- The capture window has Image and Video tabs on its left. Choose Video to record instead of taking a screenshot, with its own switches for microphone, computer sound, countdown and 60 fps.
+- Region, Window and Full screen sit in a row above the switches and work for both. For video, Window opens the editor’s Record dialog so you can pick the window.
+- Your capture shortcut follows the tab: with Video chosen it starts a recording, and pressing it again stops the recording.
+
+## 0.10.0 (2026-12-01)
+
+- Record your screen as a video: an area you drag out, one window, or a whole screen, with a 3-second countdown and a small bar to pause, stop or discard.
+- Record your microphone, and on Windows the computer’s own sound, with the video.
+- A video editor with a timeline: play and scrub, trim the start and end, and draw any annotation over the video.
+- Each annotation on a video shows for 4 seconds from where you draw it; drag its bar in the timeline, or use Start here, End here and Whole video, to change when it shows.
+- Export videos as MP4, WebM or an animated GIF, at full size or smaller, with or without sound. Copy grabs the current frame as an image.
+- Open MP4 and WebM files with Open, or drop them on the window. Videos are kept in Recent with your markup.
+
+## 0.9.0 (2026-12-01)
+
+- Annotate for Mac: a universal app for Apple silicon and Intel Macs, as a .dmg.
+- Capture a region, a window or the whole screen with the built-in macOS screenshot tool. The default shortcut is ⌘ ⇧ 2.
+- A black-and-white menu bar icon with capture commands and Open at Login.
+- A guide to turning on Screen Recording permission the first time you capture.
+- Standard Mac menus, so ⌘C, ⌘V and ⌘A work in text boxes, ⌘W closes the window and ⌘Q quits.
+
 ## 0.8.21 (2026-12-30)
 
 - Right-click a picture in Recent for Open, Save, Save as, Show in folder, Copy image, Duplicate and Remove — without opening it first.

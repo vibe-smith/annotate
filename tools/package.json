@@ -1,14 +1,7 @@
 {
-  "name": "pe",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "name": "annotate-tools",
+  "private": true,
+  "description": "Used by release.py to give Annotate.exe its icon and version",
   "dependencies": {
     "pe-library": "^1.0.1",
     "resedit": "^2.0.3"

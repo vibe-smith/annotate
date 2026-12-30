@@ -4,7 +4,7 @@
 */
 window.ANNOTATE_SITE = {
   // Your GitHub username and repository name, e.g. "billykilbey/annotate"
-  github: "YOUR-GITHUB-NAME/annotate",
+  github: "vibe-smith/annotate",
 
   // Your PayPal donation link. Either of these works:
   //   a PayPal.me link:      "https://paypal.me/YourName"
@@ -12,7 +12,7 @@ window.ANNOTATE_SITE = {
   paypal: "https://www.paypal.com/donate/?business=SHDLFFUBRZNAQ&no_recurring=0&item_name=Thank+you+for+donating+to+vibe-smith.&currency_code=USD",
 
   // The version you're offering, and the exact file names on your GitHub Release
-  version: "0.8.21",
+  version: "0.11.1",
   windowsInstaller: "Annotate-Setup.exe",
   windowsInstallerSize: "about 85 MB",
   windowsZip: "Annotate-Windows.zip",

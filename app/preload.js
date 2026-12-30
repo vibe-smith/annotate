@@ -20,6 +20,8 @@ const call = (name, ...args) => ipcRenderer.invoke(name, ...args).catch(err => {
 const shortcutHandlers = new Map();
 ipcRenderer.on('shortcut', (_e, acc) => { const fn = shortcutHandlers.get(acc); if (fn) fn(); });
 let trayHandlers = new Map();
+let recCmdHandler = null;
+ipcRenderer.on('rec-cmd', (_e, cmd) => { if (recCmdHandler) recCmdHandler(cmd); });
 ipcRenderer.on('tray-click', (_e, id) => { const fn = trayHandlers.get(id); if (fn) fn({}); });
 
 const granted = { 'full-access': 'granted', shortcuts: 'granted', notifications: 'granted', overlay: 'granted', 'menu-bar': 'granted' };
@@ -85,6 +87,25 @@ const desktop = {
     remove: async () => {},
   },
   notification: { show: async () => {} },
+  // Annotate app only: macOS Screen Recording permission
+  screenAccess: {
+    state: () => call('screen:access'),
+    request: () => call('screen:request'),
+    openSettings: () => call('screen:openSettings'),
+    relaunch: () => call('app:relaunch'),
+  },
+  // Annotate app only: screen recording (see main.js)
+  recorder: {
+    sources: thumbs => call('rec:sources', !!thumbs),
+    displays: () => call('rec:displays'),
+    prepare: (id, audio) => call('rec:prepare', id, !!audio),
+    micAccess: () => call('rec:mic'),
+    camAccess: () => call('rec:cam'),
+    pickArea: opts => call('rec:pickArea', opts || null),
+    frame: r => call('rec:frame', r || null),
+    bar: s => call('rec:bar', s || null),
+    onCommand: fn => { recCmdHandler = typeof fn === 'function' ? fn : null; },
+  },
 };
 const downloads = { save: async ({ filename, data }) => {
   const bytes = data instanceof Blob ? new Uint8Array(await data.arrayBuffer()) : typeof data === 'string' ? new TextEncoder().encode(data) : new Uint8Array(data.buffer ? data.buffer : data);
@@ -94,5 +115,4 @@ const downloads = { save: async ({ filename, data }) => {
 contextBridge.exposeInMainWorld('ANNOTATE_DESKTOP', true);
 contextBridge.exposeInMainWorld('annotateUpdate', { check: () => ipcRenderer.invoke('update:check') });
 contextBridge.exposeInMainWorld('annotateSave', { pick: (name, filters, dir, folder) => call('save:pick', name, filters, dir, folder), pickFolder: start => call('dialog:folder', start) });
-contextBridge.exposeInMainWorld('annotateVideo', { sources: () => call('video:sources'), choose: (id, audio) => call('video:choose', id, audio) });
 contextBridge.exposeInMainWorld('claude', { use: async name => name === 'desktop' ? desktop : name === 'downloads' ? downloads : null });
