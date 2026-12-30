@@ -1,0 +1,22 @@
+Annotate by Billy Kilbey (v{VERSION})
+=================================
+
+To run: double-click Annotate.exe
+
+The first time, Windows may show "Windows protected your PC" because the app
+isn't signed. Click "More info", then "Run anyway".
+
+Annotate runs in the system tray (by the clock). Closing the window keeps it
+running so Print Screen and auto-import keep working. Right-click the tray icon
+to quit, or to turn on "Start with Windows".
+
+Keep this whole folder together. You can move it anywhere (for example
+C:\Program Files\Annotate or your Documents) and pin Annotate.exe to the taskbar.
+
+To update: quit Annotate from the tray, then replace this folder with the new
+one. Your screenshots and settings are stored separately and carry over.
+
+License: Annotate is free software under the GNU General Public License,
+version 3 or later (see COPYING.txt). Copyright (C) 2026 Billy Kilbey.
+It comes with NO WARRANTY. Its full source code is in resources\app.
+Electron, which Annotate runs on, is under the MIT License (LICENSE.electron.txt).

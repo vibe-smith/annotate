@@ -1,7 +1,8 @@
 # Building Annotate for Mac
 
-Annotate 0.9.0 is the first version with a Mac build. The `.dmg` has to be built on a Mac,
-because Apple's disk image and signing tools only run on macOS.
+The `.dmg` has to be built on a Mac, because Apple's disk image and signing tools only run on
+macOS. GitHub does it on its own Macs (see `.github/workflows/build.yml`), so you only need the
+steps below to build it yourself.
 
 ## What you need
 
@@ -19,7 +20,7 @@ npm install
 npm run dist:mac
 ```
 
-The disk image appears in `dist/` as `Annotate-0.11.1-mac.dmg`. It's a universal app,
+The disk image appears in `dist/` as `Annotate-Mac.dmg`. It's a universal app,
 so the same file runs on Apple silicon and Intel Macs. The first build downloads Electron
 for both kinds of Mac (about 200 MB), so it takes a few minutes.
 
@@ -68,13 +69,13 @@ To get rid of the "Open Anyway" step, the app needs an Apple Developer ID
 
 1. In `package.json`, under `build.mac`, remove `"identity": null`, set `"hardenedRuntime": true`,
    and add `"notarize": true`.
-2. Remove the `"afterPack": "build/adhoc-sign.js"` line.
+2. Remove the `adhocSign` lines from `build/after-pack.js`.
 3. Set `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` in Terminal before
    `npm run dist:mac`.
 
 ## Building for Windows
 
-Nothing changed: `npm run dist:win` (or `npm run dist`) builds the Windows installer.
+`npm run dist:win` (or `npm run dist`) builds the Windows installer. See `installer/README.md`.
 
 ## Screen recording on a Mac (0.10.0)
 

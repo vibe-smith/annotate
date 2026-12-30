@@ -1,19 +1,22 @@
 {
   "name": "annotate",
   "productName": "Annotate",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "Annotate by Billy Kilbey: a screenshot and screen recording markup tool",
   "author": "Billy Kilbey",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis",
-    "dist:win": "electron-builder --win nsis",
-    "dist:mac": "electron-builder --mac"
+    "dist": "node build/windows-installer.js",
+    "dist:win": "node build/windows-installer.js",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "devDependencies": {
     "electron": "33.2.1",
-    "electron-builder": "25.1.8"
+    "electron-builder": "25.1.8",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
   },
   "build": {
     "appId": "com.billykilbey.annotate",
@@ -25,6 +28,7 @@
       "index.html",
       "overlay.html",
       "overlay-preload.js",
+      "linux-capture.js",
       "icon.png",
       "package.json",
       "LICENSE",
@@ -32,19 +36,14 @@
       "trayTemplate@2x.png"
     ],
     "win": {
-      "target": "nsis",
-      "icon": "icon.png"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Annotate"
+      "target": "dir",
+      "signAndEditExecutable": false
     },
     "directories": {
       "buildResources": "build",
       "output": "dist"
     },
-    "afterPack": "build/adhoc-sign.js",
+    "afterPack": "build/after-pack.js",
     "mac": {
       "target": [
         {
@@ -69,7 +68,7 @@
     },
     "dmg": {
       "title": "Annotate ${version}",
-      "artifactName": "Annotate-${version}-mac.dmg",
+      "artifactName": "Annotate-Mac.dmg",
       "contents": [
         {
           "x": 150,
@@ -86,7 +85,26 @@
         "width": 540,
         "height": 380
       }
-    }
+    },
+    "asar": false,
+    "publish": null,
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Graphics",
+      "synopsis": "Capture, mark up and share screenshots and screen recordings"
+    },
+    "appImage": {
+      "artifactName": "Annotate-Linux.AppImage"
+    },
+    "afterAllArtifactBuild": "build/appimage-runtime.js"
   },
   "license": "GPL-3.0-or-later"
 }

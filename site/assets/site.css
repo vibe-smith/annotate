@@ -133,3 +133,4 @@ details p{margin:12px 0 0; font-size:16px; line-height:1.65; color:var(--muted)}
   .site-head{position:static}
   .panel, .box{padding:26px}
 }
+[hidden]{display:none !important}

@@ -12,10 +12,12 @@ window.ANNOTATE_SITE = {
   paypal: "https://www.paypal.com/donate/?business=SHDLFFUBRZNAQ&no_recurring=0&item_name=Thank+you+for+donating+to+vibe-smith.&currency_code=USD",
 
   // The version you're offering, and the exact file names on your GitHub Release
-  version: "0.11.1",
-  // No installer is built yet, so the Download button gets the zip. With an installer, put its file name here.
-  windowsInstaller: "Annotate-Windows.zip",
-  windowsInstallerSize: "about 115 MB",
-  windowsZip: "Annotate-Windows.zip",
-  windowsZipSize: "about 115 MB"
+  version: "0.11.2",
+  downloads: {
+    windows: { name: "Windows", file: "Annotate-Setup.exe", size: "about 84 MB" },
+    mac: { name: "Mac", file: "Annotate-Mac.dmg", size: "about 180 MB" },
+    linux: { name: "Linux", file: "Annotate-Linux.AppImage", size: "about 109 MB" }
+  },
+  // the Windows app as a folder, for running without installing
+  windowsZip: "Annotate-Windows.zip"
 };

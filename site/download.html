@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Annotate for Windows</title>
-<meta name="description" content="Download Annotate, a free, open-source screenshot and markup tool for Windows.">
+<title>Download Annotate for Windows, Mac or Linux</title>
+<meta name="description" content="Download Annotate, a free, open-source screenshot and markup tool for Windows, Mac and Linux.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,17 +33,28 @@
     <div class="dl-head">
       <div class="check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h1>Your download is starting</h1>
-      <p><span data-text="windowsInstaller">Annotate-Windows.zip</span> · version <span data-text="version">0.11.1</span> · <span data-text="windowsInstallerSize">about 115 MB</span>. Not starting? <a data-link="download" href="https://github.com/">Download it directly</a>.</p>
+      <p><span data-text="file">Annotate-Setup.exe</span> · version <span data-text="version">0.11.2</span> · <span data-text="fileSize">about 84 MB</span>. Not starting? <a data-link="download" href="https://github.com/">Download it directly</a>.</p>
+      <p>Other systems: <a href="?os=windows">Windows</a> · <a href="?os=mac">Mac</a> · <a href="?os=linux">Linux</a></p>
     </div>
 
     <div class="grid dl-grid">
 
       <section class="box steps-box" aria-labelledby="steps-h">
         <h2 id="steps-h">Getting started</h2>
-        <ol class="steps">
-          <li><span class="num">1</span><div><strong>Unzip it and run Annotate.exe</strong><span>Right-click the zip, choose Extract All, and open the Annotate folder. If Windows shows “Windows protected your PC,” click More info, then Run anyway. That’s because the app isn’t code-signed yet. No administrator access is needed.</span></div></li>
-          <li><span class="num">2</span><div><strong>Keep the folder together</strong><span>You can move it anywhere, such as your Documents, and pin Annotate.exe to the taskbar.</span></div></li>
+        <ol class="steps" data-os="windows">
+          <li><span class="num">1</span><div><strong>Open Annotate-Setup.exe</strong><span>If Windows shows “Windows protected your PC,” click More info, then Run anyway. That’s because the app isn’t code-signed yet. No administrator access is needed.</span></div></li>
+          <li><span class="num">2</span><div><strong>Click through the installer</strong><span>Annotate goes in your Start menu and on your desktop. If you already have it, this updates it and keeps your screenshots.</span></div></li>
           <li><span class="num">3</span><div><strong>Press Print Screen</strong><span>Your screenshot opens in Annotate, ready to mark up. Annotate waits in the tray by the clock; right-click its icon to quit.</span></div></li>
+        </ol>
+        <ol class="steps" data-os="mac" hidden>
+          <li><span class="num">1</span><div><strong>Open Annotate-Mac.dmg</strong><span>Drag Annotate into Applications. It works on Apple silicon and Intel Macs with macOS 11 or later.</span></div></li>
+          <li><span class="num">2</span><div><strong>Allow it the first time</strong><span>Your Mac says it can’t check the app, because it isn’t signed with Apple yet. Open System Settings › Privacy &amp; Security, scroll down and click Open Anyway. You only do this once.</span></div></li>
+          <li><span class="num">3</span><div><strong>Press ⌘ ⇧ 2</strong><span>The first time, your Mac asks to let Annotate record the screen. Turn it on and reopen Annotate. After that, your screenshot opens ready to mark up.</span></div></li>
+        </ol>
+        <ol class="steps" data-os="linux" hidden>
+          <li><span class="num">1</span><div><strong>Make the file runnable</strong><span>Right-click Annotate-Linux.AppImage, open Properties and turn on “Executable as Program” (or “Allow executing”). It’s for 64-bit Intel and AMD computers.</span></div></li>
+          <li><span class="num">2</span><div><strong>Double-click it</strong><span>There’s nothing to install. Keep the file wherever you like.</span></div></li>
+          <li><span class="num">3</span><div><strong>Press Alt + Shift + S or click Capture</strong><span>Your screenshot opens in Annotate, ready to mark up. On some desktops only the Capture button works while another app is in front.</span></div></li>
         </ol>
       </section>
 

@@ -4,19 +4,15 @@
   python3 tools/release.py bump 0.11.2 "change 1" "change 2"
       Sets the version everywhere and adds the changelog entry.
 
-  python3 tools/release.py package PREVIOUS_WINDOWS_FOLDER
-      Packages the current version into dist/: the Windows zip, a zip of the source and the web file.
-      PREVIOUS_WINDOWS_FOLDER is any earlier release, unzipped (the folder with Annotate.exe in it);
-      it supplies Electron 33.2.1 and is not changed. Run "npm install" in tools/ once first.
+The downloads are built and published by GitHub: see .github/workflows/build.yml and HANDOFF.md.
 
 Every release adds 0.0.1 to the version and gets a changelog entry. Keep old downloads.
-Build the .exe installer only when asked (see app/installer/README.md).
 """
-import datetime, json, re, shutil, subprocess, sys
+import datetime, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP, SITE, DIST = ROOT / 'app', ROOT / 'site', ROOT / 'dist'
+APP, SITE = ROOT / 'app', ROOT / 'site'
 LOG = re.compile(r'/\*CHANGELOG\*/(.*?)/\*END CHANGELOG\*/', re.S)
 
 
@@ -42,11 +38,12 @@ def bump(new, items):
     page = page.replace(f'>v{old}</button>', f'>v{new}</button>').replace(f"APP_VERSION = 'v{old}'", f"APP_VERSION = 'v{new}'")
     (APP / 'index.html').write_text(page, 'utf-8')
     write_changelog(log)
+    lock = json.loads((APP / 'package-lock.json').read_text('utf-8'))
+    lock['version'] = lock['packages']['']['version'] = new
+    (APP / 'package-lock.json').write_text(json.dumps(lock, indent=2, ensure_ascii=False) + '\n', 'utf-8')
     for f, pairs in {
         APP / 'package.json': [(f'"version": "{old}"', f'"version": "{new}"')],
         APP / 'README.md': [(old, new)],
-        APP / 'BUILD-MAC.md': [(f'Annotate-{old}-mac', f'Annotate-{new}-mac')],
-        APP / 'installer/README.md': [(old, new)],
         APP / 'installer/annotate-installer.nsi': [(f'VERSION "{old}"', f'VERSION "{new}"')],
         SITE / 'config.js': [(f'version: "{old}"', f'version: "{new}"')],
         SITE / 'index.html': [(f'>{old}<', f'>{new}<')],
@@ -61,32 +58,8 @@ def bump(new, items):
     print('now', new, 'after', old)
 
 
-def package(previous):
-    v, previous = version(), Path(previous).resolve()
-    out = DIST / 'Annotate'
-    if out.exists():
-        shutil.rmtree(out)
-    shutil.copytree(previous, out)
-    res = out / 'resources/app'
-    shutil.rmtree(res)
-    res.mkdir()
-    for name in json.loads((APP / 'package.json').read_text('utf-8'))['build']['files']:
-        shutil.copy(APP / name, res / name)
-    shutil.copy(APP / 'CHANGELOG.md', out / 'CHANGELOG.txt')
-    note = out / 'READ ME FIRST.txt'
-    note.write_bytes(re.sub(rb'\(v[\d.]+\)', f'(v{v})'.encode(), note.read_bytes(), count=1))
-    exe = out / 'Annotate.exe'
-    subprocess.run(['node', ROOT / 'tools/brand-exe.mjs', exe, exe, APP / 'installer/annotate.ico', v], check=True, cwd=ROOT / 'tools')
-    shutil.make_archive(str(DIST / f'Annotate-Windows-v{v}'), 'zip', DIST, 'Annotate')
-    subprocess.run(['git', 'archive', '--format=zip', f'--prefix=Annotate-source-v{v}/', '-o', DIST / f'Annotate-source-v{v}.zip', 'HEAD'], check=True, cwd=ROOT)
-    shutil.copy(APP / 'index.html', DIST / f'Annotate-web-v{v}.html')
-    print('packaged', v, 'in', DIST)
-
-
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == 'bump':
         bump(sys.argv[2], sys.argv[3:])
-    elif len(sys.argv) == 3 and sys.argv[1] == 'package':
-        package(sys.argv[2])
     else:
         sys.exit(__doc__)
