@@ -15,7 +15,7 @@ window.ANNOTATE_SITE = {
   version: "0.11.2",
   downloads: {
     windows: { name: "Windows", file: "Annotate-Setup.exe", size: "about 84 MB" },
-    mac: { name: "Mac", file: "Annotate-Mac.dmg", size: "about 190 MB" },
+    mac: { name: "Mac", file: "Annotate-Mac.dmg", size: "about 180 MB" },
     linux: { name: "Linux", file: "Annotate-Linux.AppImage", size: "about 109 MB" }
   },
   // the Windows app as a folder, for running without installing
