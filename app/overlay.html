@@ -53,8 +53,8 @@ html, body{margin:0; height:100%; background:transparent; overflow:hidden; font-
 const q = new URLSearchParams(location.search), mode = q.get('mode');
 
 if (mode === 'pick'){
-  const scale = +q.get('scale') || 1, whole = q.get('whole') === '1';   // whole: just choose a screen
-  document.body.innerHTML = '<div class="pick"><canvas></canvas><div class="tip">' + (whole ? '<b>Click the screen to record.</b><br>Press Esc to cancel.' : '<b>Drag to choose the area to record.</b><br>Click for the whole screen. Press Esc to cancel.') + '</div></div>';
+  const scale = +q.get('scale') || 1, whole = q.get('whole') === '1', shot = q.get('shot') === '1';   // whole: just choose a screen
+  document.body.innerHTML = '<div class="pick"><canvas></canvas><div class="tip">' + (whole ? '<b>Click the screen to record.</b><br>Press Esc to cancel.' : '<b>Drag to choose the area to ' + (shot ? 'capture' : 'record') + '.</b><br>Click for the whole screen. Press Esc to cancel.') + '</div></div>';
   const cv = document.querySelector('canvas'), x = cv.getContext('2d'), tip = document.querySelector('.tip');
   let start = null, cur = null;
   const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; draw(); };

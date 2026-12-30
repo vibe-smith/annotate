@@ -1,18 +1,21 @@
 # Annotate by Billy Kilbey
 
-Version 0.11.1
+Version 0.11.2
 
-Screenshot and screen recording markup tool for Windows, with a Mac build (see BUILD-MAC.md).
+Screenshot and screen recording markup tool for Windows, Mac and Linux.
 
-## Build a Windows installer
+## Build the downloads
 
-1. Install Node.js (LTS) from https://nodejs.org
-2. Open a terminal in this folder and run:
+Each one is a single file, and appears in the `dist` folder. Install Node.js (LTS) from
+https://nodejs.org, open a terminal in this folder, run `npm install`, and then:
 
-       npm install
-       npm run dist
+| Command | Makes | Runs on |
+| --- | --- | --- |
+| `npm run dist:win` | `Annotate-Setup.exe`, and `Annotate-Windows.zip` to run without installing | any system |
+| `npm run dist:mac` | `Annotate-Mac.dmg` (Apple silicon and Intel) | a Mac; see BUILD-MAC.md |
+| `npm run dist:linux` | `Annotate-Linux.AppImage` (64-bit Intel and AMD) | Linux |
 
-3. The installer appears in the `dist` folder as `Annotate Setup 0.11.1.exe`.
+GitHub also builds and tests all of them: see `.github/workflows/build.yml`.
 
 To try it without building: `npm install` then `npm start`.
 
@@ -21,9 +24,12 @@ To try it without building: `npm install` then `npm start`.
 - `index.html`: the whole editor (also works on its own in any web browser)
 - `main.js`: the desktop shell (window, tray, global shortcut, files, screenshot tool)
 - `overlay.html`, `overlay-preload.js`: the area picker, recording frame and recording bar
+- `linux-capture.js`: takes the screenshots on Linux
 - `preload.js`: connects the editor to the desktop shell
 - `icon.png`: app icon
-- `installer/`: the Windows installer script (NSIS) and how to build it
+- `installer/`: the Windows installer script (NSIS)
+- `build/`: the scripts that make the downloads
+- `test/smoke.mjs`: opens a built Annotate and checks that it works
 - `CHANGELOG.md`: what changed in each version
 - `LICENSE`: the GNU General Public License, version 3
 

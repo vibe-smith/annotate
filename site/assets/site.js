@@ -4,11 +4,18 @@
   var cfg = window.ANNOTATE_SITE || {};
   var repo = (cfg.github || '').replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
   var configured = repo && repo.indexOf('YOUR-') === -1;
+  // which download to offer: ?os=mac in the address, or else the visitor's own system
+  var downloads = cfg.downloads || {}, ua = navigator.userAgent;
+  var mobile = /Android|iPhone|iPad|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var asked = (/[?&]os=(\w+)/.exec(location.search) || [])[1];
+  var os = downloads[asked] ? asked : mobile ? 'windows' : /Mac/i.test(ua) ? 'mac' : /Linux|X11/i.test(ua) ? 'linux' : 'windows';
+  var pick = downloads[os] || { name: 'Windows', file: 'Annotate-Setup.exe', size: '' };
+  cfg.osName = pick.name; cfg.file = pick.file; cfg.fileSize = pick.size;
   var links = {
     github: 'https://github.com/' + repo,
     releases: 'https://github.com/' + repo + '/releases',
     latest: 'https://github.com/' + repo + '/releases/latest',
-    download: 'https://github.com/' + repo + '/releases/latest/download/' + encodeURIComponent(cfg.windowsInstaller || 'Annotate-Setup.exe'),
+    download: 'https://github.com/' + repo + '/releases/latest/download/' + encodeURIComponent(pick.file),
     portable: 'https://github.com/' + repo + '/releases/latest/download/' + encodeURIComponent(cfg.windowsZip || 'Annotate-Windows.zip')
   };
 
@@ -17,11 +24,14 @@
     var href = links[a.getAttribute('data-link')];
     if (href) a.setAttribute('href', href);
   });
-  // text marked data-text="version|windowsZip|windowsZipSize"
+  // text marked data-text="version|osName|file|fileSize"
   document.querySelectorAll('[data-text]').forEach(function (el) {
     var v = cfg[el.getAttribute('data-text')];
     if (v) el.textContent = v;
   });
+
+  // parts of a page that are only for one system
+  document.querySelectorAll('[data-os]').forEach(function (el) { el.hidden = el.getAttribute('data-os') !== os; });
 
   // donation amount buttons
   function donateHref(amount) {
@@ -55,7 +65,7 @@
   });
 
   // download page: start the download automatically
-  if (document.body.hasAttribute('data-autodownload') && configured) {
+  if (document.body.hasAttribute('data-autodownload') && configured && (asked || !mobile)) {
     setTimeout(function () { window.location.href = links.download; }, 800);
   }
   if (!configured) {

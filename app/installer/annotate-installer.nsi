@@ -13,7 +13,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.11.1"
+  !define VERSION "0.11.2"
 !endif
 !define APPNAME   "Annotate"
 !define PUBLISHER "Billy Kilbey"

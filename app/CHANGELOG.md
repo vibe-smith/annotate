@@ -2,6 +2,12 @@
 
 All notable changes to Annotate by Billy Kilbey.
 
+## 0.11.2 (2026-12-30)
+
+- One-file downloads for each system: an installer for Windows (Annotate-Setup.exe), a disk image for Mac (Annotate-Mac.dmg, for Apple silicon and Intel) and an app file for Linux (Annotate-Linux.AppImage).
+- New: Annotate runs on Linux, with region, window and full-screen captures. On Wayland desktops it uses the desktop's own screenshot tool.
+- The Windows installer adds Annotate to the Start menu and desktop without administrator access, and running a newer one updates the copy you have.
+
 ## 0.11.1 (2026-12-30)
 
 - Brings together two versions of Annotate that had grown apart: v0.8.21 and v0.11.0. Everything from both is here.

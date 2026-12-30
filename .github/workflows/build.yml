@@ -1,0 +1,151 @@
+# Builds the one-file downloads and tries each one on the system it's for.
+#
+# Pull requests: builds and tests only. The files are kept with the run for 14 days.
+# To put a version on the website: Actions › Build Annotate › Run workflow, on main. That builds and
+# tests again, then makes the GitHub Release that the website's Download buttons get their files from.
+name: Build Annotate
+
+on:
+  pull_request:
+    paths: ['app/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this version as a GitHub Release
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:win
+      - name: Install it, open it, take a screenshot, uninstall it
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Annotate"
+          Start-Process dist\Annotate-Setup.exe -ArgumentList '/S' -Wait
+          foreach ($f in "$dir\Annotate.exe", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Annotate.lnk") {
+            if (-not (Test-Path $f)) { throw "The installer didn't make $f" }
+          }
+          node test/smoke.mjs --capture --shot dist/test-windows.png "$dir\Annotate.exe"
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process "$dir\Uninstall Annotate.exe" -ArgumentList '/S' -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path $dir); $i++) { Start-Sleep 1 }
+          if (Test-Path $dir) { Get-ChildItem -Recurse $dir; throw 'The uninstaller left files behind' }
+          'ok: installed and uninstalled cleanly'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: |
+            app/dist/Annotate-Setup.exe
+            app/dist/Annotate-Windows.zip
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: test-windows, path: app/dist/test-windows.png, retention-days: 14 }
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:mac
+      - uses: actions/upload-artifact@v7
+        with: { name: mac, path: app/dist/Annotate-Mac.dmg, retention-days: 14, if-no-files-found: error }
+
+  # the same file on both kinds of Mac
+  mac-test:
+    needs: mac
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-latest, chip: apple }
+          - { runner: macos-15-intel, chip: intel }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v8
+        with: { name: mac, path: app/dist }
+      - name: Copy it to Applications and open it
+        run: |
+          hdiutil attach dist/Annotate-Mac.dmg -nobrowse -mountpoint /tmp/annotate-dmg
+          test -L /tmp/annotate-dmg/Applications
+          cp -R /tmp/annotate-dmg/Annotate.app /Applications/
+          hdiutil detach /tmp/annotate-dmg
+          codesign --verify --deep --strict /Applications/Annotate.app
+          node test/smoke.mjs --shot dist/test-mac.png /Applications/Annotate.app/Contents/MacOS/Annotate
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'test-mac-${{ matrix.chip }}', path: app/dist/test-mac.png, retention-days: 14 }
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:linux
+      - name: Open it and take a screenshot
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xterm x11-utils fuse3
+          chmod +x dist/Annotate-Linux.AppImage
+          XDG_SESSION_TYPE=x11 dbus-run-session -- xvfb-run -a -s '-screen 0 1280x800x24' sh -c '
+            openbox & xterm & sleep 2
+            node test/smoke.mjs --capture --shot dist/test-linux.png dist/Annotate-Linux.AppImage'
+      - uses: actions/upload-artifact@v7
+        with: { name: linux, path: app/dist/Annotate-Linux.AppImage, retention-days: 14, if-no-files-found: error }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: test-linux, path: app/dist/test-linux.png, retention-days: 14 }
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: [windows, mac, mac-test, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { pattern: '{windows,mac,linux}', path: files, merge-multiple: true }
+      - name: Make the release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./app/package.json').version")
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "::error::v$v is already published. Raise the version first (tools/release.py bump)."; exit 1
+          fi
+          # this version's part of the changelog
+          awk -v v="$v" '/^## /{on = ($2 == v); next} on' app/CHANGELOG.md > notes.md
+          ls -l files
+          gh release create "v$v" --target "$GITHUB_SHA" --title "Annotate v$v" --notes-file notes.md --latest \
+            files/Annotate-Setup.exe files/Annotate-Windows.zip files/Annotate-Mac.dmg files/Annotate-Linux.AppImage

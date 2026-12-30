@@ -94,6 +94,8 @@ const desktop = {
     openSettings: () => call('screen:openSettings'),
     relaunch: () => call('app:relaunch'),
   },
+  // Annotate app only: screenshots on Linux (see linux-capture.js)
+  linuxShot: o => call('shot:linux', o),
   // Annotate app only: screen recording (see main.js)
   recorder: {
     sources: thumbs => call('rec:sources', !!thumbs),

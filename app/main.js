@@ -25,7 +25,7 @@ let win = null, tray = null, quitting = false, trayHintShown = false;
 // only one Annotate at a time: a second copy hands over to the first and closes
 if (!app.requestSingleInstanceLock()) { quitting = true; app.quit(); }
 let pageTrayItems = [];
-const isMac = process.platform === 'darwin';
+const isMac = process.platform === 'darwin', isLinux = process.platform === 'linux';
 // opened at login: Windows passes --hidden; macOS says so through the login item settings
 const startHidden = process.argv.includes('--hidden') ||
   (isMac && (() => { try { return app.getLoginItemSettings().wasOpenedAtLogin; } catch (e) { return false; } })());
@@ -79,8 +79,8 @@ function buildTrayMenu() {
   if (items.length) items.push({ type: 'separator' });
   items.push(
     { label: 'Open Annotate', click: showWindow },
-    { label: isMac ? 'Open at Login' : 'Start with Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
-      click: m => app.setLoginItemSettings(isMac ? { openAtLogin: m.checked, openAsHidden: true } : { openAtLogin: m.checked, args: ['--hidden'] }) },
+    ...(isLinux ? [] : [{ label: isMac ? 'Open at Login' : 'Start with Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
+      click: m => app.setLoginItemSettings(isMac ? { openAtLogin: m.checked, openAsHidden: true } : { openAtLogin: m.checked, args: ['--hidden'] }) }]),
     { type: 'separator' },
     { label: 'Quit Annotate', click: () => { quitting = true; app.quit(); } },
   );
@@ -274,20 +274,23 @@ function closePicker(result) {
   p.wins.forEach(w => { if (!w.isDestroyed()) w.destroy(); });
   p.resolve(result);
 }
-handle('rec:pickArea', opts => new Promise(resolve => {
+const pickArea = opts => new Promise(resolve => {
   closePicker(null);
   const displays = screen.getAllDisplays();
   const cursor = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   picker = { resolve, wins: [], displays };
   for (const d of displays) {
-    const w = overlayWindow(d.bounds, { query: { mode: 'pick', scale: String(d.scaleFactor), whole: opts && opts.whole ? '1' : '' } });
+    const w = overlayWindow(d.bounds, { query: { mode: 'pick', scale: String(d.scaleFactor), whole: opts && opts.whole ? '1' : '', shot: opts && opts.shot ? '1' : '' } });
     w.once('ready-to-show', () => {
       w.setBounds(d.bounds); w.show();
       if (d.id === cursor.id) w.focus();
     });
     picker.wins.push(w);
   }
-}));
+});
+handle('rec:pickArea', pickArea);
+// Linux screenshots (Windows and macOS use the system's own tools, started by the editor)
+handle('shot:linux', o => require('./linux-capture')(o, () => pickArea({ shot: true })));
 ipcMain.on('ov:pick', (e, rect) => {
   if (!picker) return;
   const i = picker.wins.findIndex(w => !w.isDestroyed() && w.webContents === e.sender);
