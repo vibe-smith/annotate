@@ -1,4 +1,6 @@
-# Where Annotate stands (v0.11.2)
+# Where Annotate stands (v0.11.3)
+
+v0.11.3 changes the publisher name from Billy Kilbey to Vibesmith LLC. The app id stays `com.billykilbey.annotate` on purpose: a new one could make a Mac ask for Screen Recording permission again, and leave old start-at-login entries behind on Windows.
 
 v0.11.2 adds one-file downloads for Windows, Mac and Linux, and screenshots on Linux.
 
@@ -16,7 +18,7 @@ There is one video editor. It is the v0.10 one (draw on the video) with the v0.8
 
 ## Making a release
 
-1. `python3 tools/release.py bump 0.11.3 "change 1" "change 2"`, then get it onto `main` with a pull request. GitHub builds all the downloads and tries them on Windows, Mac and Linux.
+1. `python3 tools/release.py bump 0.11.4 "change 1" "change 2"`, then get it onto `main` with a pull request. GitHub builds all the downloads and tries them on Windows, Mac and Linux.
 2. On GitHub, open Actions › Build Annotate › Run workflow, and run it on `main`. When it finishes, the new version is a GitHub Release, and the website's Download buttons get their files from it.
 
 The website needs these exact file names: `Annotate-Setup.exe`, `Annotate-Windows.zip`, `Annotate-Mac.dmg` and `Annotate-Linux.AppImage`.

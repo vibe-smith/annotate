@@ -1,6 +1,6 @@
-# Annotate by Billy Kilbey
+# Annotate by Vibesmith LLC
 
-Version 0.11.2
+Version 0.11.3
 
 Screenshot and screen recording markup tool for Windows, Mac and Linux.
 
@@ -35,7 +35,7 @@ To try it without building: `npm install` then `npm start`.
 
 ## License
 
-Copyright (C) 2026 Billy Kilbey
+Copyright (C) 2026 Vibesmith LLC
 
 Annotate is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3 of

@@ -21,7 +21,7 @@ def version():
 
 
 def write_changelog(log):
-    md = ['# Changelog', '', 'All notable changes to Annotate by Billy Kilbey.', '']
+    md = ['# Changelog', '', 'All notable changes to Annotate by Vibesmith LLC.', '']
     for e in log:
         md += [f"## {e['v']}" + (f" ({e['d']})" if e['d'] else ''), ''] + [f'- {i}' for i in e['items']] + ['']
     (APP / 'CHANGELOG.md').write_text('\n'.join(md), 'utf-8')

@@ -1,5 +1,5 @@
-; Annotate by Billy Kilbey: Windows installer
-; Copyright (C) 2026 Billy Kilbey. GPL-3.0-or-later.
+; Annotate by Vibesmith LLC: Windows installer
+; Copyright (C) 2026 Vibesmith LLC. GPL-3.0-or-later.
 ;
 ; Installs for the current user (no admin prompt) into %LOCALAPPDATA%\Programs\Annotate,
 ; adds Start menu and Desktop shortcuts, and registers an uninstaller in Settings > Apps.
@@ -13,10 +13,10 @@ Unicode true
 !include "LogicLib.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.11.2"
+  !define VERSION "0.11.3"
 !endif
 !define APPNAME   "Annotate"
-!define PUBLISHER "Billy Kilbey"
+!define PUBLISHER "Vibesmith LLC"
 !define EXE       "Annotate.exe"
 !define UNINST    "Uninstall Annotate.exe"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Annotate"
@@ -28,14 +28,14 @@ InstallDir "$LOCALAPPDATA\Programs\Annotate"
 InstallDirRegKey HKCU "Software\Annotate" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-BrandingText "Annotate by Billy Kilbey"
+BrandingText "Annotate by Vibesmith LLC"
 ShowInstDetails nevershow
 ShowUninstDetails nevershow
 
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "CompanyName" "${PUBLISHER}"
-VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 Billy Kilbey. GPL-3.0-or-later."
+VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 Vibesmith LLC. GPL-3.0-or-later."
 VIAddVersionKey "FileDescription" "Annotate Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
@@ -46,7 +46,7 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 !define MUI_COMPONENTSPAGE_NODESC
 
 !define MUI_WELCOMEPAGE_TITLE "Install Annotate ${VERSION}"
-!define MUI_WELCOMEPAGE_TEXT "Annotate is a free screenshot and markup tool by Billy Kilbey.$\r$\n$\r$\nThis installs it for you on this PC and adds it to your Start menu. No administrator access is needed.$\r$\n$\r$\nIf Annotate is already installed, this updates it. Your screenshots and settings are kept.$\r$\n$\r$\nClick Next to continue."
+!define MUI_WELCOMEPAGE_TEXT "Annotate is a free screenshot and markup tool by Vibesmith LLC.$\r$\n$\r$\nThis installs it for you on this PC and adds it to your Start menu. No administrator access is needed.$\r$\n$\r$\nIf Annotate is already installed, this updates it. Your screenshots and settings are kept.$\r$\n$\r$\nClick Next to continue."
 !insertmacro MUI_PAGE_WELCOME
 
 !define MUI_LICENSEPAGE_TEXT_TOP "Annotate is free software under the GNU General Public License."

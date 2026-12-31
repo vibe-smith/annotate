@@ -12,7 +12,7 @@ window.ANNOTATE_SITE = {
   paypal: "https://www.paypal.com/donate/?business=SHDLFFUBRZNAQ&no_recurring=0&item_name=Thank+you+for+donating+to+vibe-smith.&currency_code=USD",
 
   // The version you're offering, and the exact file names on your GitHub Release
-  version: "0.11.2",
+  version: "0.11.3",
   downloads: {
     windows: { name: "Windows", file: "Annotate-Setup.exe", size: "about 84 MB" },
     mac: { name: "Mac", file: "Annotate-Mac.dmg", size: "about 180 MB" },

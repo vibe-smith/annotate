@@ -1,4 +1,4 @@
-// Annotate by Billy Kilbey. GPL-3.0-or-later.
+// Annotate by Vibesmith LLC. GPL-3.0-or-later.
 // electron-builder afterPack hook: Mac signing, and the Linux start script.
 const fs = require('fs');
 const path = require('path');

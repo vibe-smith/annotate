@@ -1,6 +1,10 @@
 # Changelog
 
-All notable changes to Annotate by Billy Kilbey.
+All notable changes to Annotate by Vibesmith LLC.
+
+## 0.11.3 (2026-12-31)
+
+- Annotate is now published by Vibesmith LLC. The new name shows in the app, the installers and the website. Your settings and recent screenshots stay as they are.
 
 ## 0.11.2 (2026-12-30)
 

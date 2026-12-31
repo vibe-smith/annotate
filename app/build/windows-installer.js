@@ -1,4 +1,4 @@
-// Annotate by Billy Kilbey. GPL-3.0-or-later.
+// Annotate by Vibesmith LLC. GPL-3.0-or-later.
 //
 // npm run dist:win   makes, in dist/:
 //   Annotate-Setup.exe     the installer, one file
