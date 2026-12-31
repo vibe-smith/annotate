@@ -1,4 +1,4 @@
-# Annotate by Billy Kilbey
+# Annotate by Vibesmith LLC
 
 Capture, mark up and share screenshots and screen recordings. Apps for Windows, Mac and Linux, and a browser version.
 

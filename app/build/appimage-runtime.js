@@ -1,4 +1,4 @@
-// Annotate by Billy Kilbey. GPL-3.0-or-later.
+// Annotate by Vibesmith LLC. GPL-3.0-or-later.
 // electron-builder afterAllArtifactBuild hook. The start-up code electron-builder 25 puts at the front of
 // an AppImage needs libfuse2, which Ubuntu 22.04 and later don't have, so a double-click does nothing.
 // This swaps it for the AppImage project's current one, which has what it needs built in.

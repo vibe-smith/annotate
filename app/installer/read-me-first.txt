@@ -1,4 +1,4 @@
-Annotate by Billy Kilbey (v{VERSION})
+Annotate by Vibesmith LLC (v{VERSION})
 =================================
 
 To run: double-click Annotate.exe
@@ -17,6 +17,6 @@ To update: quit Annotate from the tray, then replace this folder with the new
 one. Your screenshots and settings are stored separately and carry over.
 
 License: Annotate is free software under the GNU General Public License,
-version 3 or later (see COPYING.txt). Copyright (C) 2026 Billy Kilbey.
+version 3 or later (see COPYING.txt). Copyright (C) 2026 Vibesmith LLC.
 It comes with NO WARRANTY. Its full source code is in resources\app.
 Electron, which Annotate runs on, is under the MIT License (LICENSE.electron.txt).

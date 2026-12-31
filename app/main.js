@@ -1,5 +1,5 @@
-// Annotate by Billy Kilbey: a screenshot capture and markup tool.
-// Copyright (C) 2026 Billy Kilbey
+// Annotate by Vibesmith LLC: a screenshot capture and markup tool.
+// Copyright (C) 2026 Vibesmith LLC
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of
 // the GNU General Public License as published by the Free Software Foundation, either version 3
@@ -9,7 +9,7 @@
 // without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details: <https://www.gnu.org/licenses/>.
 
-// Annotate by Billy Kilbey: desktop shell.
+// Annotate by Vibesmith LLC: desktop shell.
 // Gives the editor (index.html) the same desktop features it uses inside Claude:
 // files, the screenshot tool, a global shortcut, a tray icon and window control.
 const { app, BrowserWindow, ipcMain, globalShortcut, Tray, Menu, nativeImage, shell, dialog, systemPreferences, desktopCapturer, screen, session } = require('electron');
@@ -43,7 +43,7 @@ function showWindow() {
 function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 820, minWidth: 420, minHeight: 230,
-    title: `Annotate by Billy Kilbey v${app.getVersion()}`, icon: iconPath, show: !startHidden,
+    title: `Annotate by Vibesmith LLC v${app.getVersion()}`, icon: iconPath, show: !startHidden,
     autoHideMenuBar: true, backgroundColor: '#FAFBFC',
     // backgroundThrottling off: a screen recording keeps running while the window is hidden
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false },
@@ -90,7 +90,7 @@ function createTray() {
   let img = nativeImage.createFromPath(trayIconPath);   // on macOS this also picks up trayTemplate@2x.png
   if (isMac) img.setTemplateImage(true); else img = img.resize({ width: 16, height: 16 });
   tray = new Tray(img);
-  tray.setToolTip(`Annotate by Billy Kilbey v${app.getVersion()}`);
+  tray.setToolTip(`Annotate by Vibesmith LLC v${app.getVersion()}`);
   tray.setContextMenu(buildTrayMenu());
   // on macOS a click opens the menu, as menu bar icons do; on Windows it opens the window
   if (!isMac) tray.on('click', showWindow);

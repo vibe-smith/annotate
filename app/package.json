@@ -1,9 +1,9 @@
 {
   "name": "annotate",
   "productName": "Annotate",
-  "version": "0.11.2",
-  "description": "Annotate by Billy Kilbey: a screenshot and screen recording markup tool",
-  "author": "Billy Kilbey",
+  "version": "0.11.3",
+  "description": "Annotate by Vibesmith LLC: a screenshot and screen recording markup tool",
+  "author": "Vibesmith LLC",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.billykilbey.annotate",
     "productName": "Annotate",
-    "copyright": "Billy Kilbey",
+    "copyright": "Vibesmith LLC",
     "files": [
       "main.js",
       "preload.js",
@@ -61,7 +61,7 @@
       "minimumSystemVersion": "11.0",
       "extendInfo": {
         "LSApplicationCategoryType": "public.app-category.graphics-design",
-        "NSHumanReadableCopyright": "Copyright © 2026 Billy Kilbey. GPL-3.0-or-later.",
+        "NSHumanReadableCopyright": "Copyright © 2026 Vibesmith LLC. GPL-3.0-or-later.",
         "NSMicrophoneUsageDescription": "Annotate records your voice with a screen recording when you turn on Microphone.",
         "NSCameraUsageDescription": "Annotate shows your webcam in a corner of a screen recording when you turn on Webcam."
       }

@@ -1,5 +1,5 @@
-// Annotate by Billy Kilbey: a screenshot capture and markup tool.
-// Copyright (C) 2026 Billy Kilbey. GPL-3.0-or-later.
+// Annotate by Vibesmith LLC: a screenshot capture and markup tool.
+// Copyright (C) 2026 Vibesmith LLC. GPL-3.0-or-later.
 //
 // electron-builder afterPack hook. Without an Apple Developer ID the Mac app isn't signed,
 // but Apple silicon Macs refuse to run code with no signature at all. An ad-hoc signature

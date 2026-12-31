@@ -1,5 +1,5 @@
-// Annotate by Billy Kilbey: a screenshot capture and markup tool.
-// Copyright (C) 2026 Billy Kilbey. GPL-3.0-or-later.
+// Annotate by Vibesmith LLC: a screenshot capture and markup tool.
+// Copyright (C) 2026 Vibesmith LLC. GPL-3.0-or-later.
 //
 // Screenshots on Linux. On X11, Annotate takes the picture itself. On Wayland no app may read the
 // screen directly, so the desktop's own screenshot service (the XDG portal) takes it and hands it over.

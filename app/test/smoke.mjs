@@ -1,4 +1,4 @@
-// Annotate by Billy Kilbey. GPL-3.0-or-later.
+// Annotate by Vibesmith LLC. GPL-3.0-or-later.
 // Starts a built Annotate, checks that the editor comes up and (with --capture) that a screenshot
 // lands in it, then asks it to quit.   node test/smoke.mjs [--capture] [--shot page.png] PROGRAM
 // Needs Node 22 or later.

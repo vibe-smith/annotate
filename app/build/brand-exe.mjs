@@ -13,8 +13,8 @@ const vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0];
 const [a, b, c] = version.split('.').map(Number);
 for (const lang of vi.getAllLanguagesForStringValues()){
   vi.setStringValues(lang, {
-    FileDescription: 'Annotate', ProductName: 'Annotate', CompanyName: 'Billy Kilbey',
-    LegalCopyright: 'Copyright (C) 2026 Billy Kilbey. GPL-3.0-or-later.',
+    FileDescription: 'Annotate', ProductName: 'Annotate', CompanyName: 'Vibesmith LLC',
+    LegalCopyright: 'Copyright (C) 2026 Vibesmith LLC. GPL-3.0-or-later.',
     OriginalFilename: 'Annotate.exe', InternalName: 'Annotate',
     FileVersion: version, ProductVersion: version,
   });
