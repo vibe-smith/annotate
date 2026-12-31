@@ -13,7 +13,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.11.3"
+  !define VERSION "0.11.4"
 !endif
 !define APPNAME   "Annotate"
 !define PUBLISHER "Vibesmith LLC"

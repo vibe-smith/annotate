@@ -2,6 +2,13 @@
 
 All notable changes to Annotate by Vibesmith LLC.
 
+## 0.11.4 (2026-12-31)
+
+- Every annotation can now be resized from its corners and its sides. Arrows, lines, step numbers, pen strokes and highlighter strokes get the same handles that boxes, text and pictures already had.
+- Dragging a corner of an arrow, line or stroke keeps its shape and scales its thickness too. Dragging a side stretches it one way. Hold Shift for the opposite. Step numbers always stay round.
+- Arrows and lines still have a handle on each end, now round, to move just that end.
+- Very small boxes get side handles too, and handles stay on the image when an annotation reaches past its edge.
+
 ## 0.11.3 (2026-12-31)
 
 - Annotate is now published by Vibesmith LLC. The new name shows in the app, the installers and the website. Your settings and recent screenshots stay as they are.
