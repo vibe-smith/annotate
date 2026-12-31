@@ -1,7 +1,7 @@
 {
   "name": "annotate",
   "productName": "Annotate",
-  "version": "0.11.3",
+  "version": "0.11.4",
   "description": "Annotate by Vibesmith LLC: a screenshot and screen recording markup tool",
   "author": "Vibesmith LLC",
   "main": "main.js",

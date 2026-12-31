@@ -1,6 +1,6 @@
 # Annotate by Vibesmith LLC
 
-Version 0.11.3
+Version 0.11.4
 
 Screenshot and screen recording markup tool for Windows, Mac and Linux.
 

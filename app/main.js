@@ -43,7 +43,7 @@ function showWindow() {
 function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 820, minWidth: 420, minHeight: 230,
-    title: `Annotate by Vibesmith LLC v${app.getVersion()}`, icon: iconPath, show: !startHidden,
+    title: `Annotate by Vibesmith v${app.getVersion()}`, icon: iconPath, show: !startHidden,
     autoHideMenuBar: true, backgroundColor: '#FAFBFC',
     // backgroundThrottling off: a screen recording keeps running while the window is hidden
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false },
@@ -90,7 +90,7 @@ function createTray() {
   let img = nativeImage.createFromPath(trayIconPath);   // on macOS this also picks up trayTemplate@2x.png
   if (isMac) img.setTemplateImage(true); else img = img.resize({ width: 16, height: 16 });
   tray = new Tray(img);
-  tray.setToolTip(`Annotate by Vibesmith LLC v${app.getVersion()}`);
+  tray.setToolTip(`Annotate by Vibesmith v${app.getVersion()}`);
   tray.setContextMenu(buildTrayMenu());
   // on macOS a click opens the menu, as menu bar icons do; on Windows it opens the window
   if (!isMac) tray.on('click', showWindow);

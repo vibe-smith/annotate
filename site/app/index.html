@@ -15,7 +15,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Annotate by Vibesmith LLC</title>
+<title>Annotate by Vibesmith</title>
 <script>
 try { const t = JSON.parse(localStorage.getItem('annotate.theme') || '"system"'); if (['light','dark','dim','sky'].includes(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
@@ -492,7 +492,7 @@ body.video #btnImageMenu{display:none}
 <header class="top">
   <div class="brand">
     <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#E5322D"/><path d="M7 19L17.5 8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 8h7v7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Annotate <small class="by">by Vibesmith LLC</small></span><button class="ver" id="appVersion" title="About Annotate and what’s new">v0.11.3</button>
+    <span>Annotate <small class="by">by Vibesmith</small></span><button class="ver" id="appVersion" title="About Annotate and what’s new">v0.11.4</button>
   </div>
   <button class="tbtn" id="btnOpen" title="Open an image file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5h6l2 2h10v10.5H3z"/></svg><span class="lbl">Open</span></button>
   <button class="tbtn" id="btnCapture" title="Capture your screen or a window"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Capture</span></button>
@@ -681,7 +681,7 @@ body.video #btnImageMenu{display:none}
 <div class="modal" id="aboutModal" hidden>
   <div class="modal-card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <div class="keys-head"><h2 id="aboutTitle">Annotate <span id="aboutVer" style="font-weight:500;color:var(--muted)"></span></h2><button class="pbtn" id="aboutClose">Close</button></div>
-    <p>A screenshot capture and markup tool by Vibesmith LLC.</p>
+    <p>A screenshot capture and markup tool by Vibesmith.</p>
     <div class="changes" id="aboutChanges"></div>
     <p>Copyright © 2026 Vibesmith LLC</p>
     <p class="about-small">This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</p>
@@ -725,9 +725,9 @@ const stage = $('#stage'), emptyEl = $('#empty'), propsEl = $('#props'), railEl 
 const ta = $('#editor');
 const FONT = '"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
-const APP_VERSION = 'v0.11.3';
+const APP_VERSION = 'v0.11.4';
 // what changed in each version, newest first (also published as CHANGELOG.md)
-const CHANGELOG = /*CHANGELOG*/[{"v": "0.11.3", "d": "2026-12-31", "items": ["Annotate is now published by Vibesmith LLC. The new name shows in the app, the installers and the website. Your settings and recent screenshots stay as they are."]}, {"v": "0.11.2", "d": "2026-12-30", "items": ["One-file downloads for each system: an installer for Windows (Annotate-Setup.exe), a disk image for Mac (Annotate-Mac.dmg, for Apple silicon and Intel) and an app file for Linux (Annotate-Linux.AppImage).", "New: Annotate runs on Linux, with region, window and full-screen captures. On Wayland desktops it uses the desktop's own screenshot tool.", "The Windows installer adds Annotate to the Start menu and desktop without administrator access, and running a newer one updates the copy you have."]}, {"v": "0.11.1", "d": "2026-12-30", "items": ["Brings together two versions of Annotate that had grown apart: v0.8.21 and v0.11.0. Everything from both is here.", "One video editor with both sets of tools: draw on a video and choose when each annotation shows, and drag across the timeline to cut a part out of the middle.", "Recordings can have your webcam in a corner, and the recording bar has microphone and webcam on/off buttons. Alt+Shift+R stops a recording.", "Save frame turns the current video frame into a screenshot, with its annotations still editable. The Export window has Save as, to choose the file name and folder.", "Videos and cuts saved in Recent by v0.8.18 to v0.8.21 open here as before."]}, {"v": "0.11.0", "d": "2026-12-30", "items": ["Select part of an image with the new Select an area tool (M): drag a rectangle, or switch to Freehand and draw around anything.", "Move, copy, cut, duplicate or delete just the selected part while the rest of the image stays as it is. Drag a moved part’s corners to resize it.", "The gap left behind is filled to match its surroundings, or with white, black or nothing.", "Paste a copied part back into any screenshot, or into another app. Crop to this trims the whole image to your selection, including freehand shapes."]}, {"v": "0.10.1", "d": "2026-12-03", "items": ["The capture window has Image and Video tabs on its left. Choose Video to record instead of taking a screenshot, with its own switches for microphone, computer sound, countdown and 60 fps.", "Region, Window and Full screen sit in a row above the switches and work for both. For video, Window opens the editor’s Record dialog so you can pick the window.", "Your capture shortcut follows the tab: with Video chosen it starts a recording, and pressing it again stops the recording."]}, {"v": "0.10.0", "d": "2026-12-01", "items": ["Record your screen as a video: an area you drag out, one window, or a whole screen, with a 3-second countdown and a small bar to pause, stop or discard.", "Record your microphone, and on Windows the computer’s own sound, with the video.", "A video editor with a timeline: play and scrub, trim the start and end, and draw any annotation over the video.", "Each annotation on a video shows for 4 seconds from where you draw it; drag its bar in the timeline, or use Start here, End here and Whole video, to change when it shows.", "Export videos as MP4, WebM or an animated GIF, at full size or smaller, with or without sound. Copy grabs the current frame as an image.", "Open MP4 and WebM files with Open, or drop them on the window. Videos are kept in Recent with your markup."]}, {"v": "0.9.0", "d": "2026-12-01", "items": ["Annotate for Mac: a universal app for Apple silicon and Intel Macs, as a .dmg.", "Capture a region, a window or the whole screen with the built-in macOS screenshot tool. The default shortcut is ⌘ ⇧ 2.", "A black-and-white menu bar icon with capture commands and Open at Login.", "A guide to turning on Screen Recording permission the first time you capture.", "Standard Mac menus, so ⌘C, ⌘V and ⌘A work in text boxes, ⌘W closes the window and ⌘Q quits."]}, {"v": "0.8.21", "d": "2026-12-30", "items": ["Right-click a picture in Recent for Open, Save, Save as, Show in folder, Copy image, Duplicate and Remove — without opening it first.", "New Settings window (gear button, top right): turn on “Save every new screenshot to a folder” and choose the folder. Off by default.", "Saved screenshots are named by date and time, and the file is kept up to date as you mark it up (can be turned off)."]}, {"v": "0.8.20", "d": "2026-12-29", "items": ["Side handles: rectangles, ellipses, blur, spotlights, magnifiers and pasted pictures now have a handle in the middle of each side, not just the corners.", "Dragging a side moves only that side, stretching the shape one way while the opposite side stays put. On a pasted picture, hold Shift to keep its shape.", "Very small shapes show corner handles only, so the handles don’t crowd each other."]}, {"v": "0.8.19", "d": "2026-12-29", "items": ["Save as (Ctrl+Shift+S, or the arrow next to Save): choose the file name, folder and format. In the Windows app this is the standard Windows Save As box; in Chrome and Edge, the browser’s.", "Screenshots save as PNG, JPEG, WebP, BMP or PDF; JPEG and WebP have a quality setting. Videos save as MP4, WebM or animated GIF.", "After a Save as, Ctrl+S saves straight back to that same file in the same format, and the Save button shows which file. In the Windows app this is remembered after restarting.", "The Save menu also has Show in folder for the file you last saved."]}, {"v": "0.8.18", "d": "2026-12-26", "items": ["Record video: the Record button (or Record video in the capture panel and tray menu) records your whole screen, a window, or an area you select.", "Recordings can include your microphone, computer sound and your webcam in a corner, with an optional 3-second countdown.", "A floating recording toolbar with a timer, pause, mic and webcam on/off, stop and discard. In the Windows app it stays on top and is left out of the recording; Alt+Shift+R also stops.", "Video editor, like Snagit's: play the video above a timeline, drag across it to select a part and Cut it, or use Trim start and Trim end. Ctrl+Z undoes a cut.", "Save videos as MP4 or WebM, or as an animated GIF in your choice of size and frame rate. Save frame turns the current frame into a screenshot to mark up.", "Videos appear in the Recent tray with a play badge and their length, and you can open or drop in existing video files."]}, {"v": "0.8.17", "d": "2026-12-25", "items": ["Copy area: with Crop open, click Copy area (or Ctrl+C) to copy just that part of the screenshot, markup included.", "Paste a copied area onto another screenshot with Ctrl+V; it lands as a picture you can move, resize (keeping its shape, Shift to stretch), give a border and shadow.", "Ctrl+Shift+V pastes any picture from the clipboard on top of the current screenshot instead of opening it as a new one.", "Copied areas also go to the system clipboard, so they paste into email, Word or Teams."]}, {"v": "0.8.16", "d": "2026-12-01", "items": ["Crops can be adjusted after you apply them: choose Crop again and the whole original image comes back with your crop as a box to move or resize.", "The crop box has handles on every corner and edge, and a Whole image button to undo the crop entirely.", "Auto trim works the same way, so a trim can be widened again with the Crop tool.", "A crop becomes permanent once you resize, rotate or flip the image or add an effect."]}, {"v": "0.8.15", "d": "2026-12-01", "items": ["Two new themes: Dim, a softer, lighter dark mode, and Sky, a light blue theme with gradients.", "The theme button now opens a small menu showing all five themes (Match system, Light, Sky, Dim and Dark) with a color preview of each."]}, {"v": "0.8.14", "d": "2026-12-01", "items": ["The pointer turns into an open hand over anything you can move, and a closed hand while you drag it.", "The same goes for the green rotate handle, the yellow callout-tail diamonds, arrow ends and the crop box; resize handles keep their arrows."]}, {"v": "0.8.13", "d": "2026-12-01", "items": ["Added a changelog: “What’s new” in the About box (click the version tag), and CHANGELOG.md with the source.", "After an update, Annotate shows a one-time note with a link to what’s new.", "The Windows installer is now built only on request, so regular updates come out faster."]}, {"v": "0.8.12", "d": "2026-12-01", "items": ["New Image menu: resize image, resize canvas, auto trim, flip horizontal or vertical, rotate left, right or 180°. Annotations move and turn with the image.", "New Effects menu: border, shadow, edges (torn paper or fade), capture info, filters (black and white, sepia, invert, blur, sharpen), color adjustment, color replacement and watermark.", "New Spotlight tool: darkens everything except the area you drag over, with optional blur outside it.", "New Magnify tool: a round lens that enlarges a detail in place, 2× to 6×.", "Effect dialogs preview live on the image; Cancel puts it back, and Ctrl+Z undoes an applied effect."]}, {"v": "0.8.11", "d": "2026-12-01", "items": ["Windows installer with Start menu and desktop shortcuts, no administrator access needed, and an uninstaller in Settings › Apps.", "Annotate.exe now has its own icon and name in Explorer and Task Manager instead of “Electron”.", "The installer closes a running Annotate cleanly before updating; screenshots and settings are kept."]}, {"v": "0.8.10", "d": null, "items": ["The font size box opens a full list of sizes from 8 to 200; typing any size still works.", "Text box and callout handles follow the box while you type."]}, {"v": "0.8.9", "d": null, "items": ["Dark mode: a theme button in the top bar switches between Match system, Light and Dark, and remembers your choice.", "Dark color swatches and preset previews stay visible on the dark panel."]}, {"v": "0.8.8", "d": null, "items": ["Annotate is now free software under the GNU General Public License, version 3 or later.", "About box (click the version tag) with copyright and license details."]}, {"v": "0.8.7", "d": null, "items": ["Clicking an existing annotation picks it up to move, resize or rotate instead of starting a new one.", "Empty callouts are kept instead of disappearing; handles stay visible while you type."]}, {"v": "0.8.6", "d": null, "items": ["The font toolbar sits off the text box’s top-right corner, clear of the text and the rotate handle.", "Slimmer font toolbar, with alignment in two small dropdowns."]}, {"v": "0.8.5", "d": null, "items": ["Copy, cut, paste and duplicate annotations (Ctrl+C, X, V, D), bring forward or send back (Ctrl+] and Ctrl+[).", "Ctrl+O opens an image, Ctrl+N takes a capture, Ctrl+1 zooms to actual size, and ? shows every shortcut.", "Ctrl+Z and Ctrl+Y keep working after you use a dropdown or slider."]}, {"v": "0.8.4", "d": null, "items": ["Callouts work like Snagit’s: drag to draw the box or click for a standard size, with the tail placed automatically.", "New callout look: warm yellow, white Trebuchet MS text, nearly square corners; new callouts stay on the image."]}, {"v": "0.8.3", "d": null, "items": ["Callout tails have yellow diamond handles at the tip and where they meet the box, to aim and widen them."]}, {"v": "0.8.2", "d": null, "items": ["Rotate text boxes and callouts with the green handle (Shift for 15° steps), plus a Straighten button."]}, {"v": "0.8.1", "d": null, "items": ["First numbered version. Everything up to here: arrows, lines, shapes, highlighter, pen, text, callouts, step numbers, blur and crop; presets and per-tool settings that are remembered; arrow options and adjustable shadows; resizable, wrapping text boxes with a font toolbar; the Recent tray; auto-import, the capture panel, a custom capture shortcut and tray icon in the Windows app."]}]/*END CHANGELOG*/;
+const CHANGELOG = /*CHANGELOG*/[{"v": "0.11.4", "d": "2026-12-31", "items": ["Every annotation can now be resized from its corners and its sides. Arrows, lines, step numbers, pen strokes and highlighter strokes get the same handles that boxes, text and pictures already had.", "Dragging a corner of an arrow, line or stroke keeps its shape and scales its thickness too. Dragging a side stretches it one way. Hold Shift for the opposite. Step numbers always stay round.", "Arrows and lines still have a handle on each end, now round, to move just that end.", "Very small boxes get side handles too, and handles stay on the image when an annotation reaches past its edge.", "The app now says \"by Vibesmith\". Vibesmith LLC stays as the publisher and in the copyright lines."]}, {"v": "0.11.3", "d": "2026-12-31", "items": ["Annotate is now published by Vibesmith LLC. The new name shows in the app, the installers and the website. Your settings and recent screenshots stay as they are."]}, {"v": "0.11.2", "d": "2026-12-30", "items": ["One-file downloads for each system: an installer for Windows (Annotate-Setup.exe), a disk image for Mac (Annotate-Mac.dmg, for Apple silicon and Intel) and an app file for Linux (Annotate-Linux.AppImage).", "New: Annotate runs on Linux, with region, window and full-screen captures. On Wayland desktops it uses the desktop's own screenshot tool.", "The Windows installer adds Annotate to the Start menu and desktop without administrator access, and running a newer one updates the copy you have."]}, {"v": "0.11.1", "d": "2026-12-30", "items": ["Brings together two versions of Annotate that had grown apart: v0.8.21 and v0.11.0. Everything from both is here.", "One video editor with both sets of tools: draw on a video and choose when each annotation shows, and drag across the timeline to cut a part out of the middle.", "Recordings can have your webcam in a corner, and the recording bar has microphone and webcam on/off buttons. Alt+Shift+R stops a recording.", "Save frame turns the current video frame into a screenshot, with its annotations still editable. The Export window has Save as, to choose the file name and folder.", "Videos and cuts saved in Recent by v0.8.18 to v0.8.21 open here as before."]}, {"v": "0.11.0", "d": "2026-12-30", "items": ["Select part of an image with the new Select an area tool (M): drag a rectangle, or switch to Freehand and draw around anything.", "Move, copy, cut, duplicate or delete just the selected part while the rest of the image stays as it is. Drag a moved part’s corners to resize it.", "The gap left behind is filled to match its surroundings, or with white, black or nothing.", "Paste a copied part back into any screenshot, or into another app. Crop to this trims the whole image to your selection, including freehand shapes."]}, {"v": "0.10.1", "d": "2026-12-03", "items": ["The capture window has Image and Video tabs on its left. Choose Video to record instead of taking a screenshot, with its own switches for microphone, computer sound, countdown and 60 fps.", "Region, Window and Full screen sit in a row above the switches and work for both. For video, Window opens the editor’s Record dialog so you can pick the window.", "Your capture shortcut follows the tab: with Video chosen it starts a recording, and pressing it again stops the recording."]}, {"v": "0.10.0", "d": "2026-12-01", "items": ["Record your screen as a video: an area you drag out, one window, or a whole screen, with a 3-second countdown and a small bar to pause, stop or discard.", "Record your microphone, and on Windows the computer’s own sound, with the video.", "A video editor with a timeline: play and scrub, trim the start and end, and draw any annotation over the video.", "Each annotation on a video shows for 4 seconds from where you draw it; drag its bar in the timeline, or use Start here, End here and Whole video, to change when it shows.", "Export videos as MP4, WebM or an animated GIF, at full size or smaller, with or without sound. Copy grabs the current frame as an image.", "Open MP4 and WebM files with Open, or drop them on the window. Videos are kept in Recent with your markup."]}, {"v": "0.9.0", "d": "2026-12-01", "items": ["Annotate for Mac: a universal app for Apple silicon and Intel Macs, as a .dmg.", "Capture a region, a window or the whole screen with the built-in macOS screenshot tool. The default shortcut is ⌘ ⇧ 2.", "A black-and-white menu bar icon with capture commands and Open at Login.", "A guide to turning on Screen Recording permission the first time you capture.", "Standard Mac menus, so ⌘C, ⌘V and ⌘A work in text boxes, ⌘W closes the window and ⌘Q quits."]}, {"v": "0.8.21", "d": "2026-12-30", "items": ["Right-click a picture in Recent for Open, Save, Save as, Show in folder, Copy image, Duplicate and Remove — without opening it first.", "New Settings window (gear button, top right): turn on “Save every new screenshot to a folder” and choose the folder. Off by default.", "Saved screenshots are named by date and time, and the file is kept up to date as you mark it up (can be turned off)."]}, {"v": "0.8.20", "d": "2026-12-29", "items": ["Side handles: rectangles, ellipses, blur, spotlights, magnifiers and pasted pictures now have a handle in the middle of each side, not just the corners.", "Dragging a side moves only that side, stretching the shape one way while the opposite side stays put. On a pasted picture, hold Shift to keep its shape.", "Very small shapes show corner handles only, so the handles don’t crowd each other."]}, {"v": "0.8.19", "d": "2026-12-29", "items": ["Save as (Ctrl+Shift+S, or the arrow next to Save): choose the file name, folder and format. In the Windows app this is the standard Windows Save As box; in Chrome and Edge, the browser’s.", "Screenshots save as PNG, JPEG, WebP, BMP or PDF; JPEG and WebP have a quality setting. Videos save as MP4, WebM or animated GIF.", "After a Save as, Ctrl+S saves straight back to that same file in the same format, and the Save button shows which file. In the Windows app this is remembered after restarting.", "The Save menu also has Show in folder for the file you last saved."]}, {"v": "0.8.18", "d": "2026-12-26", "items": ["Record video: the Record button (or Record video in the capture panel and tray menu) records your whole screen, a window, or an area you select.", "Recordings can include your microphone, computer sound and your webcam in a corner, with an optional 3-second countdown.", "A floating recording toolbar with a timer, pause, mic and webcam on/off, stop and discard. In the Windows app it stays on top and is left out of the recording; Alt+Shift+R also stops.", "Video editor, like Snagit's: play the video above a timeline, drag across it to select a part and Cut it, or use Trim start and Trim end. Ctrl+Z undoes a cut.", "Save videos as MP4 or WebM, or as an animated GIF in your choice of size and frame rate. Save frame turns the current frame into a screenshot to mark up.", "Videos appear in the Recent tray with a play badge and their length, and you can open or drop in existing video files."]}, {"v": "0.8.17", "d": "2026-12-25", "items": ["Copy area: with Crop open, click Copy area (or Ctrl+C) to copy just that part of the screenshot, markup included.", "Paste a copied area onto another screenshot with Ctrl+V; it lands as a picture you can move, resize (keeping its shape, Shift to stretch), give a border and shadow.", "Ctrl+Shift+V pastes any picture from the clipboard on top of the current screenshot instead of opening it as a new one.", "Copied areas also go to the system clipboard, so they paste into email, Word or Teams."]}, {"v": "0.8.16", "d": "2026-12-01", "items": ["Crops can be adjusted after you apply them: choose Crop again and the whole original image comes back with your crop as a box to move or resize.", "The crop box has handles on every corner and edge, and a Whole image button to undo the crop entirely.", "Auto trim works the same way, so a trim can be widened again with the Crop tool.", "A crop becomes permanent once you resize, rotate or flip the image or add an effect."]}, {"v": "0.8.15", "d": "2026-12-01", "items": ["Two new themes: Dim, a softer, lighter dark mode, and Sky, a light blue theme with gradients.", "The theme button now opens a small menu showing all five themes (Match system, Light, Sky, Dim and Dark) with a color preview of each."]}, {"v": "0.8.14", "d": "2026-12-01", "items": ["The pointer turns into an open hand over anything you can move, and a closed hand while you drag it.", "The same goes for the green rotate handle, the yellow callout-tail diamonds, arrow ends and the crop box; resize handles keep their arrows."]}, {"v": "0.8.13", "d": "2026-12-01", "items": ["Added a changelog: “What’s new” in the About box (click the version tag), and CHANGELOG.md with the source.", "After an update, Annotate shows a one-time note with a link to what’s new.", "The Windows installer is now built only on request, so regular updates come out faster."]}, {"v": "0.8.12", "d": "2026-12-01", "items": ["New Image menu: resize image, resize canvas, auto trim, flip horizontal or vertical, rotate left, right or 180°. Annotations move and turn with the image.", "New Effects menu: border, shadow, edges (torn paper or fade), capture info, filters (black and white, sepia, invert, blur, sharpen), color adjustment, color replacement and watermark.", "New Spotlight tool: darkens everything except the area you drag over, with optional blur outside it.", "New Magnify tool: a round lens that enlarges a detail in place, 2× to 6×.", "Effect dialogs preview live on the image; Cancel puts it back, and Ctrl+Z undoes an applied effect."]}, {"v": "0.8.11", "d": "2026-12-01", "items": ["Windows installer with Start menu and desktop shortcuts, no administrator access needed, and an uninstaller in Settings › Apps.", "Annotate.exe now has its own icon and name in Explorer and Task Manager instead of “Electron”.", "The installer closes a running Annotate cleanly before updating; screenshots and settings are kept."]}, {"v": "0.8.10", "d": null, "items": ["The font size box opens a full list of sizes from 8 to 200; typing any size still works.", "Text box and callout handles follow the box while you type."]}, {"v": "0.8.9", "d": null, "items": ["Dark mode: a theme button in the top bar switches between Match system, Light and Dark, and remembers your choice.", "Dark color swatches and preset previews stay visible on the dark panel."]}, {"v": "0.8.8", "d": null, "items": ["Annotate is now free software under the GNU General Public License, version 3 or later.", "About box (click the version tag) with copyright and license details."]}, {"v": "0.8.7", "d": null, "items": ["Clicking an existing annotation picks it up to move, resize or rotate instead of starting a new one.", "Empty callouts are kept instead of disappearing; handles stay visible while you type."]}, {"v": "0.8.6", "d": null, "items": ["The font toolbar sits off the text box’s top-right corner, clear of the text and the rotate handle.", "Slimmer font toolbar, with alignment in two small dropdowns."]}, {"v": "0.8.5", "d": null, "items": ["Copy, cut, paste and duplicate annotations (Ctrl+C, X, V, D), bring forward or send back (Ctrl+] and Ctrl+[).", "Ctrl+O opens an image, Ctrl+N takes a capture, Ctrl+1 zooms to actual size, and ? shows every shortcut.", "Ctrl+Z and Ctrl+Y keep working after you use a dropdown or slider."]}, {"v": "0.8.4", "d": null, "items": ["Callouts work like Snagit’s: drag to draw the box or click for a standard size, with the tail placed automatically.", "New callout look: warm yellow, white Trebuchet MS text, nearly square corners; new callouts stay on the image."]}, {"v": "0.8.3", "d": null, "items": ["Callout tails have yellow diamond handles at the tip and where they meet the box, to aim and widen them."]}, {"v": "0.8.2", "d": null, "items": ["Rotate text boxes and callouts with the green handle (Shift for 15° steps), plus a Straighten button."]}, {"v": "0.8.1", "d": null, "items": ["First numbered version. Everything up to here: arrows, lines, shapes, highlighter, pen, text, callouts, step numbers, blur and crop; presets and per-tool settings that are remembered; arrow options and adjustable shadows; resizable, wrapping text boxes with a font toolbar; the Recent tray; auto-import, the capture panel, a custom capture shortcut and tray icon in the Windows app."]}]/*END CHANGELOG*/;
 const STANDALONE_APP = !!window.ANNOTATE_DESKTOP;            // the Annotate app for Windows, macOS or Linux
 const PLAIN_BROWSER = !window.claude && !STANDALONE_APP;     // opened as a normal web page
 const MOD = isMac ? '⌘' : 'Ctrl';
@@ -1321,6 +1321,90 @@ function boxHandles(o){
   hs.push({id:'rot', x:rx, y:ry});
   return hs;
 }
+// Arrows, lines, pen and highlighter strokes and step numbers have no box of their own, so they get a frame
+// around what's drawn, with the same corner and side handles as everything else.
+const FRAMED = new Set(['arrow', 'line', 'pen', 'hl', 'step']);
+const isStroke = o => o.type === 'pen' || o.type === 'hl';
+const ptsOf = o => isLineish(o) ? linePoints(o, 24) : o.pts;
+function extent(pts){
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const [x, y] of pts){ if (x < x1) x1 = x; if (y < y1) y1 = y; if (x > x2) x2 = x; if (y > y2) y2 = y; }
+  return {x:x1, y:y1, w:x2 - x1, h:y2 - y1};
+}
+// the box around what you see (bbox leaves spare room around arrowheads)
+function frameBox(o){
+  if (!isLineish(o)) return bbox(o);
+  const pts = ptsOf(o), out = [], caps = capsOf(o), len = Math.hypot(o.x2 - o.x1, o.y2 - o.y1), hw = o.sw/2;
+  for (let i = 0; i < pts.length; i++){
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = -(b[1] - a[1])/l*hw, ny = (b[0] - a[0])/l*hw;
+    out.push([pts[i][0] + nx, pts[i][1] + ny], [pts[i][0] - nx, pts[i][1] - ny]);
+  }
+  const C = o.curve ? ctrlPt(o) : null;
+  for (const [cap, size, x, y, fx, fy] of [[caps.start, o.startSize, o.x1, o.y1, C ? C[0] : o.x2, C ? C[1] : o.y2], [caps.end, o.endSize, o.x2, o.y2, C ? C[0] : o.x1, C ? C[1] : o.y1]]){
+    if (cap === 'none') continue;
+    const hl = Math.min(len*0.45, o.sw*(0.9 + 0.7*(size || 3)) + 6*(o.k || 1));   // same as drawArrow
+    if (cap === 'dot'){ const r = Math.max(o.sw*1.1, hl*0.32); out.push([x - r, y - r], [x + r, y + r]); continue; }
+    const l = Math.hypot(x - fx, y - fy) || 1, dx = (x - fx)/l, dy = (y - fy)/l, w = cap === 'open' ? hl*0.55 + hw : headHalfWidth(hl, o.sw), back = cap === 'open' ? hl*0.9 : hl;
+    out.push([x - dx*back - dy*w, y - dy*back + dx*w], [x - dx*back + dy*w, y - dy*back - dx*w]);
+  }
+  return extent(out);
+}
+const resizeBox = o => FRAMED.has(o.type) ? frameBox(o) : norm(o);
+// Where the handles sit: a little outside framed things, never bunched up on small ones, and always on the image.
+function handleFrame(o){
+  const q = ratio(), framed = FRAMED.has(o.type), r = resizeBox(o), pad = (isLineish(o) ? 16 : framed ? 6 : 0)*q, room = 44*q, edge = framed ? 7*q : 0;
+  const axis = (a, len, max) => {
+    let lo = a - pad, hi = a + len + pad;
+    if (hi - lo < room){ const mid = (lo + hi)/2; lo = mid - room/2; hi = mid + room/2; }
+    lo = Math.max(edge, lo); hi = Math.min(max - edge, hi);
+    if (hi - lo < room){ if (lo <= edge) hi = lo + room; else lo = hi - room; }
+    return [lo, hi - lo];
+  };
+  const [x, w] = axis(r.x, r.w, cv.width), [y, h] = axis(r.y, r.h, cv.height);
+  return {x, y, w, h};
+}
+// Resize a framed thing from its shape at the start of the drag (o0, box r) so that edge or corner d lands on p.
+// Corners keep the shape and scale the thickness too (free: stretch instead); sides stretch one way (free: keep the shape).
+function resizeFramed(o, o0, r, d, p, free){
+  const q = ratio(), W = d.includes('w'), E = d.includes('e'), N = d.includes('n'), S = d.includes('s'), corner = d.length === 2;
+  const min = (o.type === 'step' ? 12 : 2)*q, minW = Math.min(r.w, min), minH = Math.min(r.h, min);
+  const w = W ? Math.max(minW, r.x + r.w - p.x) : E ? Math.max(minW, p.x - r.x) : r.w;
+  const h = N ? Math.max(minH, r.y + r.h - p.y) : S ? Math.max(minH, p.y - r.y) : r.h;
+  const keep = o.type === 'step' || corner !== free;
+  // on a corner the size follows the pointer along the diagonal, so long thin things don't balloon
+  const s = Math.max(Math.min(1, 12*q/Math.max(r.w, r.h)), corner ? (w*r.w + h*r.h)/(r.w*r.w + r.h*r.h) : W || E ? w/r.w : h/r.h);
+  if (o.type === 'step') o.r = o0.r*s;
+  else {
+    const put = (fx, fy, sw) => {
+      const f = ([x, y]) => [r.x + (x - r.x)*fx, r.y + (y - r.y)*fy];
+      if (isLineish(o)){
+        [o.x1, o.y1] = f([o0.x1, o0.y1]); [o.x2, o.y2] = f([o0.x2, o0.y2]);
+        if (o0.curve || o0.cx != null) [o.cx, o.cy] = f(ctrlPt(o0));
+      } else o.pts = o0.pts.map(f);
+      o.sw = Math.max(Math.min(1, o0.sw), sw);
+    };
+    if (keep) put(s, s, o0.sw*s);
+    else {
+      // The ends move but the line keeps its thickness. A line that's flat in the direction being
+      // pulled has nothing to stretch there, so pulling that side makes it thicker or thinner.
+      const e = extent(ptsOf(o0)), flatX = e.w < Math.max(1, e.h*0.15), flatY = e.h < Math.max(1, e.w*0.15);
+      const sw = corner ? o0.sw : (W || E) && flatX ? o0.sw*w/r.w : (N || S) && flatY ? o0.sw*h/r.h : o0.sw;
+      const lowX = Math.min(e.w, 4*q), lowY = Math.min(e.h, 4*q);
+      let tw = (W || E) && !flatX ? Math.max(lowX, e.w + w - r.w) : e.w, th = (N || S) && !flatY ? Math.max(lowY, e.h + h - r.h) : e.h;
+      for (let i = 0; i < 6; i++){   // arrowheads turn as the line does, so close in on the size asked for
+        put(e.w ? tw/e.w : 1, e.h ? th/e.h : 1, sw);
+        const b = frameBox(o);
+        if ((W || E) && !flatX) tw = Math.max(lowX, tw + w - b.w);
+        if ((N || S) && !flatY) th = Math.max(lowY, th + h - b.h);
+      }
+    }
+  }
+  // the opposite edge stays where it was; a side keeps the other direction centered
+  const b = frameBox(o);
+  translate(o, W ? r.x + r.w - b.x - b.w : E ? r.x - b.x : r.x + r.w/2 - b.x - b.w/2,
+               N ? r.y + r.h - b.y - b.h : S ? r.y - b.y : r.y + r.h/2 - b.y - b.h/2);
+}
 function handlesOf(o){
   if (o.type === 'callout'){
     const L = textLayout(o), tail = [{id:'tip', x:o.tx, y:o.ty}];
@@ -1332,21 +1416,17 @@ function handlesOf(o){
     return [...tail, ...boxHandles(o)];
   }
   if (o.type === 'text') return boxHandles(o);
+  const hs = [], drawing = drag && drag.mode === 'new';
   if (isLineish(o)){
-    const hs = [{id:'p1', x:o.x1, y:o.y1}, {id:'p2', x:o.x2, y:o.y2}];
+    hs.push({id:'p1', x:o.x1, y:o.y1}, {id:'p2', x:o.x2, y:o.y2});
     if (o.curve){ const [mx, my] = curveMid(o); hs.push({id:'mid', x:mx, y:my}); }
-    return hs;
   }
-  if (BOXLIKE.has(o.type)){
-    const r = norm(o);
-    const hs = [{id:'nw', x:r.x, y:r.y}, {id:'ne', x:r.x+r.w, y:r.y}, {id:'sw', x:r.x, y:r.y+r.h}, {id:'se', x:r.x+r.w, y:r.y+r.h}];
-    // side handles too, when the box is big enough to hold them apart from the corners
-    const room = 34 * ratio();
-    if (r.w > room) hs.push({id:'n', x:r.x + r.w/2, y:r.y}, {id:'s', x:r.x + r.w/2, y:r.y + r.h});
-    if (r.h > room) hs.push({id:'w', x:r.x, y:r.y + r.h/2}, {id:'e', x:r.x + r.w, y:r.y + r.h/2});
-    return hs;
+  if (FRAMED.has(o.type)){
+    // while the pen or highlighter is in hand, handles would catch the start of your next stroke
+    if (!drawing && !(isStroke(o) && (tool === 'pen' || tool === 'hl'))) hs.push(...cropHandles(handleFrame(o)).map(h => ({...h, id:'f-' + h.id})));
   }
-  return [];
+  else if (BOXLIKE.has(o.type)) hs.push(...cropHandles(drawing ? norm(o) : handleFrame(o)));
+  return hs;
 }
 function drawOverlay(){
   const q = ratio();
@@ -1366,6 +1446,10 @@ function drawOverlay(){
       const b = bbox(sel), p = 4*q;
       ctx.setLineDash([5*q, 4*q]); ctx.lineWidth = 1.5*q; ctx.strokeStyle = '#2D5BE3';
       ctx.strokeRect(b.x - p, b.y - p, b.w + 2*p, b.h + 2*p); ctx.setLineDash([]);
+    } else if (hs.some(h => h.id === 'f-nw')){
+      const f = handleFrame(sel);
+      ctx.setLineDash([5*q, 4*q]); ctx.lineWidth = 1.5*q; ctx.strokeStyle = '#2D5BE3';
+      ctx.strokeRect(f.x, f.y, f.w, f.h); ctx.setLineDash([]);
     }
     for (const h of [...hs].reverse()){   // tail diamonds last, so they sit on top of the box handles
       const s = 5.5*q;
@@ -1376,7 +1460,7 @@ function drawOverlay(){
         const d = s*1.25; ctx.fillStyle = '#FFE14D'; ctx.strokeStyle = '#3A3A3A'; ctx.lineWidth = 1.4*q;
         ctx.moveTo(h.x, h.y - d); ctx.lineTo(h.x + d, h.y); ctx.lineTo(h.x, h.y + d); ctx.lineTo(h.x - d, h.y); ctx.closePath();
       }
-      else if (h.id.startsWith('b-')) ctx.arc(h.x, h.y, s*0.95, 0, Math.PI*2); else ctx.rect(h.x - s, h.y - s, s*2, s*2);
+      else if (h.id.startsWith('b-') || h.id === 'p1' || h.id === 'p2' || h.id === 'mid') ctx.arc(h.x, h.y, s*0.95, 0, Math.PI*2); else ctx.rect(h.x - s, h.y - s, s*2, s*2);
       ctx.fill(); ctx.stroke();
     }
     ctx.restore();
@@ -1619,6 +1703,11 @@ cv.addEventListener('pointerdown', e => {
   }
   if (sel){
     const h = hitHandle(sel, p);
+    if (h && h.id.startsWith('f-')){
+      const d = h.id.slice(2), r = frameBox(sel), at = cropHandles(r).find(c => c.id === d);
+      drag = {mode:'handle', h:h.id, snap:snapshot(), moved:false, o0:clone(sel), r0:r, off:[at.x - p.x, at.y - p.y]};
+      return;
+    }
     if (h){
       let anchor = null;
       if (h.id.length === 2 && h.id !== 'p1' && h.id !== 'p2'){
@@ -1627,6 +1716,7 @@ cv.addEventListener('pointerdown', e => {
       }
       drag = {mode:'handle', h:h.id, anchor, snap:snapshot(), moved:false, w0:Math.abs(sel.w), h0:Math.abs(sel.h)};
       if (/^[nsew]$/.test(h.id)){ const r = norm(sel); Object.assign(sel, r); drag.side = h.id; drag.r0 = r; }
+      if (BOXLIKE.has(sel.type)){ const at = cropHandles(norm(sel)).find(c => c.id === h.id); drag.off = [at.x - p.x, at.y - p.y]; }   // no jump when it's grabbed off-center
       if (GRAB_HANDLES.has(h.id)) grabCursor();
       if (h.id.startsWith('b-')){ const L = textLayout(sel); drag.box = {x:sel.x, y:sel.y, w:L.bw, h:L.bh, pad:L.pad, c0:boxCenter(sel, L), rot:sel.rot || 0}; }
       if (h.id === 'rot') drag.c0 = boxCenter(sel);
@@ -1679,7 +1769,7 @@ cv.addEventListener('pointerdown', e => {
 
 cv.addEventListener('pointermove', e => {
   if (!base) return;
-  const p = pt(e);
+  let p = pt(e);
   lastPt = p;
   if (!drag){ updateCursor(p); return; }
   if (drag.mode === 'arealift'){   // the part only leaves the picture once you really drag it
@@ -1715,7 +1805,9 @@ cv.addEventListener('pointermove', e => {
     if (dx || dy){ translate(sel, dx, dy); drag.moved = true; drag.last = p; }
   } else if (drag.mode === 'handle' && sel){
     drag.moved = true;
-    if (drag.h === 'rot'){
+    if (drag.off) p = {x:p.x + drag.off[0], y:p.y + drag.off[1]};
+    if (drag.h.startsWith('f-')) resizeFramed(sel, drag.o0, drag.r0, drag.h.slice(2), p, e.shiftKey);
+    else if (drag.h === 'rot'){
       let a = Math.atan2(p.y - drag.c0[1], p.x - drag.c0[0]) + Math.PI/2;
       if (e.shiftKey) a = Math.round(a / (Math.PI/12)) * (Math.PI/12);          // 15° steps
       else { const near = Math.round(a / (Math.PI/2)) * (Math.PI/2); if (Math.abs(a - near) < 0.05) a = near; }  // settle on straight
@@ -1867,7 +1959,7 @@ function updateCursor(p){
   const sel = getSel();
   const h = sel && tool !== 'crop' ? hitHandle(sel, p) : null;
   if (h){
-    const d = h.id.replace('b-', '');
+    const d = h.id.replace(/^[bf]-/, '');
     c = GRAB_HANDLES.has(h.id) ? 'grab'
       : d === 'n' || d === 's' ? 'ns-resize' : d === 'e' || d === 'w' ? 'ew-resize'
       : d === 'nw' || d === 'se' ? 'nwse-resize' : 'nesw-resize';
@@ -2433,7 +2525,7 @@ function renderProps(){
     propsEl.innerHTML = h; return;
   }
   if (tool === 'area' && (!sel || isPiece(sel))){ propsEl.innerHTML = areaProps(sel); return; }
-  h = sel ? `<span class="hint">${esc(TOOL_NAMES[sel.type] || 'Blur')} selected. Drag to move it${handlesOf(sel).length ? ' or drag a handle to reshape it' : ''}.${(sel.type === 'text' || sel.type === 'callout') ? ' Drag the green handle to rotate (hold Shift for 15° steps). Double-click to edit the text.' : ''}</span>`
+  h = sel ? `<span class="hint">${esc(TOOL_NAMES[sel.type] || 'Blur')} selected. Drag to move it${handlesOf(sel).length ? ' or drag a corner or side to resize it' : ''}.${isStroke(sel) && !handlesOf(sel).length ? ' To resize it, press V first.' : ''}${(sel.type === 'text' || sel.type === 'callout') ? ' Drag the green handle to rotate (hold Shift for 15° steps). Double-click to edit the text.' : ''}</span>`
           : `<span class="hint">${HINTS[tool] || ''}</span>`;
   const deg = sel && sel.rot ? Math.round(sel.rot * 180 / Math.PI) : 0;
   const vt = vid && sel && sel.t0 != null ? `<span class="plabel" style="font-variant-numeric:tabular-nums">Shows ${fmtClock(sel.t0)}–${fmtClock(sel.t1)}</span><button class="pbtn" data-act="vstart" title="Start showing it at the playhead">Start here</button><button class="pbtn" data-act="vend" title="Stop showing it at the playhead">End here</button><button class="pbtn" data-act="vall" title="Show it for the whole video">Whole video</button>` : '';
@@ -2478,6 +2570,7 @@ function renderSide(force){
   };
   const rangeRow = (field, label, val, min, max) =>
     `<div><span class="flabel">${label}</span><div class="rng"><input type="range" min="${min}" max="${max}" step="1" value="${Math.round(val)}" data-field="${field}" data-pair="${field}" aria-label="${label}"><input class="num" type="number" min="${min}" max="${max}" value="${Math.round(val)}" data-field="${field}" data-pair="${field}" aria-label="${label} value"></div></div>`;
+  const upTo = (max, v) => Math.max(max, Math.ceil(v || 0));   // dragging a handle can go past the usual range
   if (type === 'spot'){
     h += rangeRow('dim', 'Darken outside', cur.dim, 10, 95);
     h += rangeRow('blurOut', 'Blur outside', cur.blurOut, 0, 20);
@@ -2512,15 +2605,16 @@ function renderSide(force){
     h += `<div class="caps"><div><span class="flabel">Start</span><select class="sel" data-field="startCap" aria-label="Start of line">${capOpts(cur.startCap)}</select></div>` +
       `<div><span class="flabel">Line style</span><select class="sel" data-field="dash" aria-label="Line style">${[['solid','Solid'],['dash','Dashed'],['dot','Dotted']].map(([k, l]) => `<option value="${k}" ${k === cur.dash ? 'selected' : ''}>${l}</option>`).join('')}</select></div>` +
       `<div><span class="flabel">End</span><select class="sel" data-field="endCap" aria-label="End of line">${capOpts(cur.endCap)}</select></div></div>`;
-    h += rangeRow('width', 'Thickness', cur.width, 1, 100);
+    h += rangeRow('width', 'Thickness', cur.width, 1, upTo(100, cur.width));
     h += rangeRow('opacity', 'Opacity', cur.opacity, 10, 100);
     h += rangeRow('startSize', 'Start size', cur.startSize, 1, 10);
     h += rangeRow('endSize', 'End size', cur.endSize, 1, 10);
     h += `<div class="sw-row"><span id="lbl-curve">Bezier curve</span><button class="switch" role="switch" data-toggle="curve" aria-checked="${cur.curve}" aria-labelledby="lbl-curve"></button></div>`;
+    if (getSel()) h += `<p class="side-note" style="padding:0">Drag a round handle to move that end. Drag a corner to resize; it keeps its shape (Shift stretches). Drag a side to stretch one way (Shift keeps its shape).</p>`;
     if (cur.curve && getSel()) h += `<p class="side-note" style="padding:0;margin-top:-8px">Drag the middle handle to bend it.</p>`;
   }
-  else if ('width' in cur && type !== 'magnify' && type !== 'image') h += rangeRow('width', type === 'hl' ? 'Highlighter width' : 'Line width', cur.width, type === 'hl' ? 4 : 1, type === 'hl' ? 150 : 100);
-  if (type === 'step') h += rangeRow('size', 'Size', cur.size, 8, 60);
+  else if ('width' in cur && type !== 'magnify' && type !== 'image') h += rangeRow('width', type === 'hl' ? 'Highlighter width' : 'Line width', cur.width, type === 'hl' ? Math.min(4, Math.floor(cur.width)) : 1, upTo(type === 'hl' ? 150 : 100, cur.width));
+  if (type === 'step') h += rangeRow('size', 'Size', cur.size, Math.min(8, Math.floor(cur.size)), upTo(60, cur.size));
   const togs = [];
   if (type === 'text') togs.push(`<button class="toggle" data-toggle="boxed" aria-pressed="${cur.boxed}">Label box</button>`);
   if (togs.length) h += `<div class="togs">${togs.join('')}</div>`;
