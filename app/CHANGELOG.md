@@ -8,6 +8,7 @@ All notable changes to Annotate by Vibesmith LLC.
 - Dragging a corner of an arrow, line or stroke keeps its shape and scales its thickness too. Dragging a side stretches it one way. Hold Shift for the opposite. Step numbers always stay round.
 - Arrows and lines still have a handle on each end, now round, to move just that end.
 - Very small boxes get side handles too, and handles stay on the image when an annotation reaches past its edge.
+- The app now says "by Vibesmith". Vibesmith LLC stays as the publisher and in the copyright lines.
 
 ## 0.11.3 (2026-12-31)
 
